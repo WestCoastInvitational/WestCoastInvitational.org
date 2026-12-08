@@ -1,6 +1,7 @@
 ---
 import logo from "../assets/wci-27-white.svg";
-import { sections, quickLinks } from "../data/nav";
+import { sections } from "../data/nav";
+import { quickItems } from "../data/quick";
 import { url, sitePath } from "../lib/url";
 
 const here = sitePath(Astro.url.pathname);
@@ -31,8 +32,38 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
           )}
         </li>
       ))}
-      <li class="nav__item"><a class="nav__top" href={url(quickLinks.path)}>{quickLinks.title}</a></li>
     </ul>
+    <div class="search" role="search">
+      <label class="search__field">
+        <span class="sr-only">Search the site</span>
+        <svg class="search__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
+        <input
+          class="search__input"
+          type="search"
+          placeholder="Search"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="search-panel"
+          aria-autocomplete="list"
+        />
+        <kbd class="search__key" aria-hidden="true">/</kbd>
+      </label>
+      <div class="search__panel" id="search-panel" hidden>
+        <div class="search__start">
+          <p class="search__head">Quick links</p>
+          <ul>
+            {quickItems.filter((q) => q.href).map((q) => (
+              <li><a href={url(q.href!)}>{q.label}</a></li>
+            ))}
+            <li><a href={url("/teams/quick-links")}>All quick links</a></li>
+          </ul>
+        </div>
+        <ul class="search__results" role="listbox" aria-label="Search results"></ul>
+        <p class="search__status" aria-live="polite"></p>
+      </div>
+    </div>
     <a class="btn btn--sun btn--sm" href={url("/apply")}>Apply</a>
   </nav>
 </header>

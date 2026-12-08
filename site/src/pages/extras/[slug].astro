@@ -4,7 +4,7 @@ import Soon from "../../components/Soon.astro";
 import { extras, type Extra } from "../../data/extras";
 
 export function getStaticPaths() {
-  return extras.map((extra) => ({ params: { slug: extra.slug }, props: { extra } }));
+  return extras.filter((extra) => !extra.ownPage).map((extra) => ({ params: { slug: extra.slug }, props: { extra } }));
 }
 
 const { extra } = Astro.props as { extra: Extra };

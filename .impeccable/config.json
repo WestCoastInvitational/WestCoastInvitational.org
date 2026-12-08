@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "site/src/components/Lightbox.astro"
+        ],
+        "createdAt": "2026-12-08T04:48:09.415Z",
+        "reason": "Claude: lightbox <img> src is filled in by scripts/lightbox.ts before the dialog is shown; markup moved unchanged from Gallery.astro"
+      }
+    ]
+  }
+}

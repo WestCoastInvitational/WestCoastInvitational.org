@@ -1,4 +1,4 @@
-// Home page only: countdown, sunset scroll, marquee pause.
+// Home page only: countdown and sunset scroll.
 import { event } from "../data/event";
 
 const DOORS = Date.parse(event.doorsOpen);
@@ -77,9 +77,3 @@ fitSun();
 document.fonts.ready.then(fitSun);
 addEventListener("resize", fitSun);
 
-// Moving text needs a way to stop it (WCAG 2.2.2)
-const pause = document.querySelector<HTMLButtonElement>(".marquee__pause")!;
-pause.addEventListener("click", () => {
-  const paused = sea.classList.toggle("is-paused");
-  pause.setAttribute("aria-pressed", String(paused));
-});

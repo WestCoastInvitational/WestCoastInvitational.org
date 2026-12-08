@@ -49,10 +49,6 @@ const marquee = [event.dates, event.venue.name, event.venue.city, `${event.seaso
       <div class="marquee__track" aria-hidden="true">
         {[...marquee, ...marquee].map((text) => (<><span>{text}</span><i></i></>))}
       </div>
-      <button class="marquee__pause" aria-pressed="false" aria-label="Pause scrolling text">
-        <svg class="bars" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" /></svg>
-        <svg class="play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
-      </button>
     </div>
   </section>
 
@@ -82,39 +78,22 @@ const marquee = [event.dates, event.venue.name, event.venue.city, `${event.seaso
     </div>
   </section>
 
-  <section class="road" aria-labelledby="road-title">
-    <div class="road__head">
-      <h2 id="road-title" class="display">The road to Tacoma</h2>
-      <p class="road__must"><mark>Applications are open now and reviewed on a rolling basis.</mark> The deadline is announcing soon, so don't wait.</p>
-    </div>
+  <section class="glance" aria-labelledby="glance-title">
+    <h2 id="glance-title" class="display glance__title">At a glance</h2>
 
     <ol class="steps">
       <li>
         <h3>Apply</h3>
-        <p>Fill out the team application. We review as they come in.</p>
+        <p>Fill out the team application, then wait to hear back. We review applications as they come in.</p>
         <a class="link" href={url("/apply")}>Open the application</a>
       </li>
       <li>
-        <h3>Get accepted</h3>
-        <p>Accepted teams get an email with registration and payment details.</p>
-      </li>
-      <li>
         <h3>Pay</h3>
-        <p>$50 per team. Extra robots are $35 each if there's space. Payments only go through a secure processor; we will never ask for card details over Discord, email, or phone.</p>
-        <p class="soon">Refund policy announcing soon</p>
+        <p>Accepted teams get an email with payment details. $50 per team; extra robots are $35 each if there's space. We will never ask for card details over Discord, email, or phone.</p>
       </li>
       <li>
-        <h3>Read the team packet</h3>
-        <p>Pit sizes, what to bring and leave at home, load-in, and judging.</p>
-        <p class="soon">Team packet announcing soon</p>
-      </li>
-      <li>
-        <h3>Load in</h3>
-        <p>Park on site at Foss. Check-in runs 8:30–9:30 AM, robot inspection 9:00–10:30 AM.</p>
-      </li>
-      <li>
-        <h3>Compete</h3>
-        <p>Quals, alliance selection, playoffs, awards. Then do it all again next year.</p>
+        <h3>Compete at Foss</h3>
+        <p>Load in at Foss High School in Tacoma. Check-in runs 8:30–9:30 AM, then it's quals, alliance selection, playoffs, and awards.</p>
       </li>
     </ol>
   </section>

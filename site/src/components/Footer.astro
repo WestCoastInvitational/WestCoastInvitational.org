@@ -9,6 +9,8 @@ import { soon } from "../data/soon";
 import { url, sitePath } from "../lib/url";
 
 const isHome = sitePath(Astro.url.pathname) === "/";
+// Each column is a dropdown on phones; site.ts keeps them open on wider screens.
+const chevron = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
 const explore = sections.flatMap((s) =>
   s.id === "teams" ? [s, ...s.pages.filter((p) => p.path === "/teams/list")] : [s]
 );
@@ -25,22 +27,22 @@ const explore = sections.flatMap((s) =>
     </>
   )}
   <div class="foot__grid">
-    <div class="foot__col">
-      <h2>Quick Links</h2>
+    <details class="foot__col" open>
+      <summary><h2>Quick Links</h2><Fragment set:html={chevron} /></summary>
       <ul>
         {quickItems.map((item) => (
           <li>{item.href ? <a href={url(item.href)}>{item.label}</a> : <><span>{item.label}</span> <em>Soon</em></>}</li>
         ))}
       </ul>
-    </div>
-    <div class="foot__col">
-      <h2>Explore</h2>
+    </details>
+    <details class="foot__col" open>
+      <summary><h2>Explore</h2><Fragment set:html={chevron} /></summary>
       <ul>
         {explore.map((page) => <li><a href={url(page.path)}>{page.title}</a></li>)}
       </ul>
-    </div>
-    <div class="foot__col foot__col--contact">
-      <h2>Get in touch</h2>
+    </details>
+    <details class="foot__col" open>
+      <summary><h2>Get in touch</h2><Fragment set:html={chevron} /></summary>
       <ul>
         <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
         <li><a href={url("/discord")}>Discord</a></li>
@@ -49,7 +51,7 @@ const explore = sections.flatMap((s) =>
         <li><span>{soon.phone.label}</span> <em>Soon</em></li>
         <li><a href={url("/board")}>Join the WCI Board</a></li>
       </ul>
-    </div>
+    </details>
   </div>
   <div class="foot__bar">
     <img src={logo.src} alt="West Coast Invitational '27" width={logo.width} height={logo.height} loading="lazy" />

@@ -1,4 +1,6 @@
-// Runs on every page: nav, dropdowns, Extras lineup, and section reveals.
+// Runs on every page: nav, dropdowns, search, Extras lineup, and section reveals.
+import "./search";
+
 const nav = document.querySelector<HTMLElement>(".nav")!;
 const toggle = nav.querySelector<HTMLButtonElement>(".nav__toggle")!;
 const links = document.getElementById("nav-links")!;
@@ -87,7 +89,7 @@ addEventListener("resize", markLineStarts);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!still && "IntersectionObserver" in window) {
   const targets = document.querySelectorAll(
-    ".about__intro, .gallery, .backers, .road__head, .steps li, .ask > *, .cards li, .block, .photo, .lineup, .teamgrid li"
+    ".about__intro, .gallery, .backers, .glance__title, .steps li, .ask > *, .cards li, .block, .photo, .lineup, .teamgrid li"
   );
   const io = new IntersectionObserver(
     (entries) => {
@@ -107,3 +109,20 @@ if (!still && "IntersectionObserver" in window) {
     }
   });
 }
+
+// Footer: dropdowns on phones (closed to start), always open on wider screens
+const phone = matchMedia("(max-width: 640px)");
+const footCols = document.querySelectorAll<HTMLDetailsElement>(".foot__col");
+function syncFooter() {
+  footCols.forEach((col) => {
+    col.open = !phone.matches;
+    col.querySelector("summary")!.tabIndex = phone.matches ? 0 : -1;
+  });
+}
+footCols.forEach((col) =>
+  col.querySelector("summary")!.addEventListener("click", (e) => {
+    if (!phone.matches) e.preventDefault();
+  })
+);
+syncFooter();
+phone.addEventListener("change", syncFooter);

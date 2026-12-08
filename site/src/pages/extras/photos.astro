@@ -1,0 +1,63 @@
+---
+import { getImage } from "astro:assets";
+import SubPage from "../../layouts/SubPage.astro";
+import Lightbox from "../../components/Lightbox.astro";
+import { photoYears } from "../../data/photos";
+
+const THUMB_WIDTH = 480;
+const FULL_WIDTH = 1600;
+
+const years = await Promise.all(
+  photoYears.map(async (year) => ({
+    ...year,
+    photos: await Promise.all(
+      year.photos.map(async ({ src, alt }) => {
+        const width = Math.min(THUMB_WIDTH, src.width);
+        const thumb = await getImage({ src, width, format: "webp" });
+        const full = await getImage({ src, width: Math.min(FULL_WIDTH, src.width), format: "webp" });
+        return { alt, thumb: thumb.src, full: full.src, width, height: Math.round((width * src.height) / src.width), ratio: src.width / src.height };
+      })
+    ),
+  }))
+);
+---
+<SubPage>
+  {years.length > 1 && (
+    <nav class="years" aria-label="Jump to a year">
+      {years.map((y) => <a href={`#wci-${y.year}`}>{y.title}</a>)}
+    </nav>
+  )}
+
+  <div class="photos">
+    {years.map((y) => (
+      <section class="block" id={`wci-${y.year}`} aria-labelledby={`wci-${y.year}-title`}>
+        <div class="photos__head">
+          <h2 id={`wci-${y.year}-title`}>{y.title}</h2>
+          <p class="block__soft">{y.note} · {y.photos.length} photos</p>
+        </div>
+        <ul class="photogrid">
+          {y.photos.map((photo) => (
+            <li>
+              <button
+                class="photogrid__photo"
+                type="button"
+                data-full={photo.full}
+                data-alt={photo.alt}
+                data-ratio={photo.ratio}
+                aria-label={`Expand photo: ${photo.alt}`}
+              >
+                <img src={photo.thumb} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <Lightbox />
+</SubPage>
+
+<script>
+  import { lightbox } from "../../scripts/lightbox";
+  lightbox(document.querySelector<HTMLElement>(".photos")!);
+</script>

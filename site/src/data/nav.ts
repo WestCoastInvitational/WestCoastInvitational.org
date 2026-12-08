@@ -111,8 +111,6 @@ export const sections: NavSection[] = [
   },
 ];
 
-export const quickLinks = { title: "Quick Links", path: "/teams/quick-links" };
-
 export interface PageMatch {
   section: NavSection;
   page: NavPage;
