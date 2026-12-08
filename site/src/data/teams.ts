@@ -5,7 +5,7 @@ export interface Team {
   logo?: string;
 }
 
-// Add accepted 2027 teams here. The page switches over on its own.
+// Add signed-up 2027 teams here. The page switches over on its own.
 export const teams2027: Team[] = [];
 
 export const teams2026: Team[] = [

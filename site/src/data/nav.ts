@@ -37,10 +37,10 @@ export const sections: NavSection[] = [
     menu: "Teams",
     title: "Team Info",
     path: "/teams",
-    blurb: "How to apply, what to bring, and how the day runs.",
+    blurb: "How to sign up, what to bring, and how the day runs.",
     tone: "paper",
     pages: [
-      { title: "Application", path: "/teams/application", blurb: "Apply, pay, and the deadlines." },
+      { title: "Sign Up", path: "/teams/signup", blurb: "Sign up, pay, and the deadlines." },
       { title: "Quick Links", path: "/teams/quick-links", blurb: "Everything you need on event day." },
       { title: "Team Packet", path: "/teams/packet", blurb: "The full information packet." },
       { title: "Parking & Load-In", path: "/teams/parking-load-in", blurb: "Where to park and when to arrive." },

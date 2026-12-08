@@ -8,7 +8,7 @@ export interface SoonItem {
 
 export const soon = {
   days: { label: "Schedule for each day" },
-  deadline: { label: "Application deadline" },
+  deadline: { label: "Signup deadline" },
   refund: { label: "Refund policy" },
   teamPacket: { label: "Team information packet" },
   volunteerPacket: { label: "Volunteer information packet" },

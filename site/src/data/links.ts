@@ -1,5 +1,5 @@
 export const links = {
-  application: "https://forms.gle/cX4nfBhYHmSySns46",
+  signup: "https://forms.gle/cX4nfBhYHmSySns46",
   volunteerForm: "https://forms.gle/Gb3gx34czK2gEqRUA",
   discord: "https://discord.com/invite/JmVjbpxUj3",
   board:
@@ -14,7 +14,8 @@ export const links = {
 
 // Short URLs people already use. Keep these working.
 export const redirects = [
-  { from: "apply", to: links.application },
+  { from: "signup", to: links.signup },
+  { from: "apply", to: links.signup },
   { from: "volunteer", to: links.volunteerForm },
   { from: "board", to: links.board },
   { from: "discord", to: links.discord },
