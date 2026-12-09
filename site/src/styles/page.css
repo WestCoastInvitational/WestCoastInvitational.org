@@ -92,6 +92,8 @@
 .dlist { border-top: 3px solid var(--fg); }
 .dlist div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
 .dlist dt { font-weight: 800; }
+.dlist time { white-space: nowrap; }
+.dlist dt time { display: block; margin-top: .15rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--soft); }
 .dlist dd { color: var(--soft); }
 .dlist a { color: var(--fg); font-weight: 900; }
 
@@ -135,8 +137,6 @@
 }
 .timeline time { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--soft); }
 .timeline span { font-size: 1.15rem; font-weight: 600; }
-.timeline .is-big span { font-size: clamp(1.3rem, 2.2vw, 1.85rem); font-weight: 900; font-variation-settings: "wdth" 115; line-height: 1.15; }
-.timeline .is-big time { color: var(--accent); }
 
 /* ---------- quick links ---------- */
 .quick__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; border-top: 3px solid var(--fg); }

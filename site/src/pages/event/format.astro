@@ -1,18 +1,59 @@
 ---
 import SubPage from "../../layouts/SubPage.astro";
 import Soon from "../../components/Soon.astro";
+import { schedule } from "../../data/schedule";
+import { links } from "../../data/links";
+import { url } from "../../lib/url";
+
+// Times come from the schedule so the two pages can't disagree.
+// Schedule times look like "8:30 AM", "9:30–10:30 AM", or "11:30 AM–12:00 PM".
+const TIME = /^(\d{1,2}:\d{2})\s*([AP]M)?\s*(?:[–-]\s*(\d{1,2}:\d{2})\s*([AP]M))?$/;
+
+function parse(time: string) {
+  const match = time.match(TIME);
+  if (!match || !(match[2] || match[4])) throw new Error(`Can't read the schedule time "${time}"`);
+  const [, start, startHalf, end = start, endHalf = startHalf] = match;
+  return { start, startHalf: startHalf ?? endHalf, end, endHalf };
+}
+
+/** When a part of the day happens. A label listed more than once (quals run before and after lunch) spans all of its slots. */
+function when(label: string): string {
+  const slots = schedule.filter((slot) => slot.label === label);
+  if (!slots.length) throw new Error(`Schedule is missing "${label}"`);
+  if (slots.length === 1) return slots[0].time;
+  const first = parse(slots[0].time);
+  const last = parse(slots[slots.length - 1].time);
+  // Like the schedule, only write the start's AM/PM when it differs from the end's.
+  const startHalf = first.startHalf === last.endHalf ? "" : ` ${first.startHalf}`;
+  return `${first.start}${startHalf}–${last.end} ${last.endHalf}`;
+}
 ---
-<SubPage lede="Standard BIOBUZZ season format, with a double-elimination bracket (subject to change).">
+<SubPage lede="Standard BIOBUZZ season format, with a double-elimination bracket. Format and times are subject to change.">
   <section class="block">
     <h2>How it runs</h2>
     <dl class="dlist">
-      <div><dt>Qualification matches</dt><dd>Every team plays through the qualification rounds.</dd></div>
-      <div><dt>Alliance selection</dt><dd>Alliances form for the playoffs.</dd></div>
-      <div><dt>Playoffs</dt><dd>A double-elimination bracket.</dd></div>
-      <div><dt>Awards</dt><dd>Handed out at the end of the event.</dd></div>
-      <div><dt>Fields</dt><dd>One competition field, plus a practice field.</dd></div>
-      <div><dt>Stream</dt><dd>Every match live on the WCI YouTube channel, with replays after.</dd></div>
+      <div>
+        <dt>Qualification matches<time>{when("Qualification matches")}</time></dt>
+        <dd>Two-team alliances. The match schedule mixes up your partner and opponents from match to match, and your results set your ranking. Lunch break <time>{when("Lunch")}</time>.</dd>
+      </div>
+      <div>
+        <dt>Alliance selection<time>{when("Alliance selection")}</time></dt>
+        <dd>The top-ranked teams become alliance captains, and each captain picks a partner in rank order.</dd>
+      </div>
+      <div>
+        <dt>Playoffs<time>{when("Playoffs")}</time></dt>
+        <dd>A double-elimination bracket: an alliance is out after its second loss.</dd>
+      </div>
+      <div>
+        <dt>Awards<time>{when("Closing ceremonies")}</time></dt>
+        <dd>At closing ceremonies: trophies for the winning and finalist alliances, the <a href={url("/event/awards")}>WCI Board Award</a>, and new special awards still to be announced.</dd>
+      </div>
+      <div>
+        <dt>Fields and stream</dt>
+        <dd>One competition field plus a practice field. Every match streams live on <a href={links.youtube}>YouTube</a>, with replays after.</dd>
+      </div>
     </dl>
+    <div class="actions"><a class="link" href={url("/event/schedule")}>See the full schedule</a></div>
   </section>
   <div class="soonlist">
     <Soon id="manual" />

@@ -1,9 +1,11 @@
+import { event } from "./event";
 import { extras } from "./extras";
 
 export interface NavPage {
   title: string;
   path: string;
-  blurb: string;
+  /** Shown under the title on cards and the page header. Leave out if it would only repeat the title. */
+  blurb?: string;
 }
 
 export type Tone = "dusk" | "dusk-2" | "ocean" | "sky" | "paper" | "white";
@@ -21,13 +23,13 @@ export const sections: NavSection[] = [
     menu: "Event",
     title: "Event Details",
     path: "/event",
-    blurb: "The schedule, the format, the awards, and where it all happens.",
+    blurb: `${event.dates} at ${event.venue.name}, ${event.venue.city}.`,
     tone: "dusk-2",
     pages: [
-      { title: "Event Schedule", path: "/event/schedule", blurb: "What happens when on event day." },
+      { title: "Event Schedule", path: "/event/schedule", blurb: "Tentative times, from check-in to closing ceremonies." },
       { title: "Competition Format", path: "/event/format", blurb: "Matches, alliances, and playoffs." },
-      { title: "Awards", path: "/event/awards", blurb: "What teams can take home." },
-      { title: "Venue", path: "/event/venue", blurb: "Address, map, and parking." },
+      { title: "Awards", path: "/event/awards", blurb: "Alliance trophies and the WCI Board Award." },
+      { title: "Venue", path: "/event/venue", blurb: "Address, parking, load-in, and maps." },
       { title: "Food Trucks & Pizza", path: "/event/food", blurb: "Food on site and pizza pre-orders." },
       { title: "Health & Safety", path: "/event/health-safety", blurb: "Emergency numbers and the nearest care." },
     ],
@@ -37,16 +39,14 @@ export const sections: NavSection[] = [
     menu: "Teams",
     title: "Team Info",
     path: "/teams",
-    blurb: "How to sign up, what to bring, and how the day runs.",
+    blurb: `For teams competing at ${event.short}.`,
     tone: "paper",
     pages: [
-      { title: "Sign Up", path: "/teams/signup", blurb: "Sign up, pay, and the deadlines." },
-      { title: "Quick Links", path: "/teams/quick-links", blurb: "Everything you need on event day." },
-      { title: "Team Packet", path: "/teams/packet", blurb: "The full information packet." },
-      { title: "Parking & Load-In", path: "/teams/parking-load-in", blurb: "Where to park and when to arrive." },
-      { title: "Venue Maps", path: "/teams/venue-maps", blurb: "Find your way around Foss." },
+      { title: "Sign Up", path: "/teams/signup", blurb: "Team fee, payment, and deadlines." },
+      { title: "Quick Links", path: "/teams/quick-links", blurb: "Livestream, schedules, venue map, and the manual." },
+      { title: "Team Packet", path: "/teams/packet" },
       { title: "Pit Information", path: "/teams/pits", blurb: "What to bring, what to leave, and pit size." },
-      { title: "Meet the Teams", path: "/teams/list", blurb: "Who's competing at WCI." },
+      { title: "Meet the Teams", path: "/teams/list", blurb: "Last year's teams, plus this year's as they sign up." },
     ],
   },
   {
@@ -54,14 +54,14 @@ export const sections: NavSection[] = [
     menu: "Volunteers",
     title: "Volunteers",
     path: "/volunteers",
-    blurb: "Every role makes the day happen.",
+    blurb: `Help run ${event.short} as a referee, queuer, inspector, emcee, or on setup crew.`,
     tone: "dusk",
     pages: [
-      { title: "Sign Up", path: "/volunteers/signup", blurb: "Sign up to volunteer at WCI '27." },
-      { title: "Volunteer Packet", path: "/volunteers/packet", blurb: "The full information packet." },
-      { title: "Parking & Check-In", path: "/volunteers/parking-check-in", blurb: "Where to park and where to go." },
-      { title: "Volunteer Schedule", path: "/volunteers/schedule", blurb: "When volunteers are needed." },
-      { title: "Role Descriptions", path: "/volunteers/roles", blurb: "What each role does." },
+      { title: "Sign Up", path: "/volunteers/signup" },
+      { title: "Volunteer Packet", path: "/volunteers/packet" },
+      { title: "Parking & Check-In", path: "/volunteers/parking-check-in", blurb: "Free parking in the Foss lot." },
+      { title: "Volunteer Schedule", path: "/volunteers/schedule", blurb: "Arrival and teardown times." },
+      { title: "Role Descriptions", path: "/volunteers/roles", blurb: "Key roles (18+) and general roles." },
     ],
   },
   {

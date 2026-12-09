@@ -9,7 +9,7 @@ export interface RoleGroup {
   roles: Role[];
 }
 
-// Copied from the 2027 volunteer form. If the form's roles change, change them here too.
+// Roles from the 2027 volunteer form (descriptions reworded). If the form's roles change, change them here too.
 export const roleGroups: RoleGroup[] = [
   {
     title: "Key roles",
@@ -18,46 +18,46 @@ export const roleGroups: RoleGroup[] = [
       { name: "FIRST Technical Advisor (FTA)", description: "Helps with technical and field issues." },
       {
         name: "FIRST Technical Advisor Assistant (FTAA)",
-        description: "Assists the FTA with field management, robot connection troubleshooting, and keeping matches running on schedule.",
+        description: "Helps the FTA run the field, troubleshoot robot connections, and keep matches on schedule.",
       },
       { name: "Control System Advisor (CSA)", description: "Helps teams with control system issues." },
-      { name: "Lead Robot Inspector", description: "Manages the other inspectors and oversees the inspection process." },
+      { name: "Lead Robot Inspector", description: "Runs inspection and manages the other inspectors." },
       {
         name: "Inspection Manager",
-        description: "Organizes inspection logistics and tracks team progress, supporting the Lead Robot Inspector in making sure every robot is ready for competition.",
+        description: "Supports the Lead Robot Inspector by handling inspection logistics and tracking each team's progress.",
       },
       {
         name: "Robot Inspector",
-        description: "Performs technical checks on robots before matches to make sure they comply with size, safety, and wiring rules.",
+        description: "Checks robots before matches against the size, safety, and wiring rules.",
       },
       { name: "Field Supervisor", description: "Helps with field setup and maintenance." },
       {
         name: "Scorekeeper",
-        description: "Records match results, manages the scoring software, and makes sure tournament data is accurate and uploaded.",
+        description: "Runs the scoring software, records match results, and checks and uploads the tournament data.",
       },
       {
         name: "Head Referee",
-        description: "Oversees the referees, makes final rule interpretations, and makes sure every match is officiated consistently and fairly.",
+        description: "Leads the referees, makes the final call on rule questions, and keeps calls consistent from match to match.",
       },
       {
         name: "Technical Director",
-        description: "Oversees the A/V production, livestream, and venue technical systems for a high-quality broadcast and presentation.",
+        description: "In charge of A/V production, the livestream, and the venue's technical systems.",
       },
       {
         name: "Judge Advisor",
-        description: "Manages the judging process, facilitates deliberations, and makes sure all award criteria are applied consistently and fairly.",
+        description: "Runs judging, leads deliberations, and makes sure the award criteria are applied the same way to every team.",
       },
       {
         name: "Judge Advisor Assistant (JAA)",
-        description: "Assists the Judge Advisor with logistics, organizes team materials, and helps keep the judging schedule on track.",
+        description: "Helps the Judge Advisor with logistics, organizes team materials, and helps keep judging on schedule.",
       },
       {
         name: "Judge",
-        description: "Observes team presentations and robot performance to evaluate technical design, community impact, and core values for awards.",
+        description: "Sits in on team presentations, watches robots compete, and evaluates teams for awards on technical design, community impact, and core values.",
       },
       {
         name: "Lead Queuer",
-        description: "Coordinates the flow of teams from the pits to the playing field and keeps matches on schedule.",
+        description: "Gets teams from the pits to the field and keeps matches on schedule.",
       },
       {
         name: "Pit Administrator",
@@ -69,7 +69,7 @@ export const roleGroups: RoleGroup[] = [
       },
       {
         name: "Lead Conference Attendant",
-        description: "Oversees the conference staff, coordinates speaker schedules, and keeps every breakout session running smoothly and on time.",
+        description: "Manages the conference staff and speaker schedules, and keeps breakout sessions on time.",
       },
     ],
   },
@@ -79,55 +79,55 @@ export const roleGroups: RoleGroup[] = [
     roles: [
       {
         name: "Penalty Referee",
-        description: "Keeps play fair and safe by watching robot interactions and calling rule infractions throughout the competition.",
+        description: "Watches robot interactions during matches and calls rule violations.",
       },
       {
         name: "Scoring Referee",
-        description: "Tracks each match in real time and makes sure every game element is counted accurately toward a team's final score.",
+        description: "Tracks scoring live during each match and makes sure every game element is counted.",
       },
       {
         name: "Practice Field Attendant",
-        description: "Manages the practice field schedule and makes sure teams use the space safely and efficiently to test their robots between matches.",
+        description: "Runs the practice field schedule and makes sure teams use it safely when testing robots between matches.",
       },
       {
         name: "Emcee",
-        description: "The public voice of the event. Introduces teams and keeps the energy high so the audience stays engaged.",
+        description: "Hosts the event on the mic, introduces teams, and keeps the crowd's energy up.",
       },
       {
         name: "Game Announcer",
-        description: "Gives play-by-play commentary during matches to help the audience follow the action and highlight key robot moves.",
+        description: "Does play-by-play commentary during matches, calling out key robot moves.",
       },
       {
         name: "Color Desk",
-        description: "Gives analysis and fun trivia between matches, keeping the audience engaged and informed about team backgrounds and robot designs.",
+        description: "Talks between matches about the teams and their robot designs, with analysis and trivia.",
       },
       {
         name: "Field Reset",
-        description: "Quickly resets game elements on the field between matches to keep the competition on schedule.",
+        description: "Quickly resets the game elements on the field between matches.",
       },
       {
         name: "Queuer",
-        description: "Manages the flow of teams from the pits to the competition floor so robots are ready to go as soon as the previous match ends.",
+        description: "Brings teams from the pits to the field so they're ready as soon as the previous match ends.",
       },
       {
         name: "Event Photographer / Videographer",
-        description: "Captures high-quality photos and video of matches, teams, and the venue to document the event and for promotion.",
+        description: "Takes photos and video of matches, teams, and the venue for documenting and promoting the event.",
       },
       {
         name: "Audio/Visual",
-        description: "Helps set up and run microphones, screens, and the livestream for high production quality.",
+        description: "Helps set up and run the microphones, screens, and livestream.",
       },
       {
         name: "Conference Attendant",
-        description: "Runs the logistics and flow of workshops and breakout sessions, making sure presenters have what they need and attendees know where to go.",
+        description: "Handles logistics for workshops and breakout sessions, gets presenters what they need, and points attendees where to go.",
       },
       {
         name: "Field Assembly",
-        description: "Helps build the official competition field perimeter and game elements before the tournament starts.",
+        description: "Helps build the official field perimeter and game elements before the tournament.",
       },
       {
         name: "Field Disassembly",
-        description: "Helps tear down and pack up the competition field and event equipment after the tournament ends.",
+        description: "Helps tear down and pack up the field and event equipment after the tournament.",
       },
     ],
   },

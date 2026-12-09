@@ -30,7 +30,7 @@ const longestWord = Math.max(...page.title.split(/\s+/).map((word) => word.lengt
       </ol>
     </nav>
     <h1 class="display subhead__title" style={`--longest: ${longestWord}`}>{page.title}</h1>
-    <p class="lede subhead__lede">{description}</p>
+    {description && <p class="lede subhead__lede">{description}</p>}
   </header>
 
   <div class="sub" data-tone={tone ?? section.tone}>
