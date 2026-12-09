@@ -1,19 +1,25 @@
 ---
 import SubPage from "../../layouts/SubPage.astro";
-import Soon from "../../components/Soon.astro";
+import Arrow from "../../components/Arrow.astro";
+import { roleGroups } from "../../data/roles";
+import { url } from "../../lib/url";
 ---
-<SubPage lede="Every role makes the day happen.">
-  <section class="block">
-    <h2>Roles</h2>
-    <ul class="bullets">
-      <li>Referees</li>
-      <li>Queuers</li>
-      <li>Inspectors</li>
-      <li>Emcees</li>
-      <li>Setup crew</li>
-    </ul>
-  </section>
-  <div class="soonlist soonlist--one">
-    <Soon id="roleDescriptions" />
+<SubPage lede="Pick the roles you're interested in on the signup form. Every role makes the day happen.">
+  {roleGroups.map((group) => (
+    <section class="block">
+      <h2>{group.title}</h2>
+      <p class="block__soft">{group.intro}</p>
+      <ul class="entries">
+        {group.roles.map((role) => (
+          <li class="entry">
+            <h3>{role.name}</h3>
+            <p>{role.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <div class="actions">
+    <a class="btn btn--sun" href={url("/volunteer")}>Sign up to volunteer <Arrow /></a>
   </div>
 </SubPage>

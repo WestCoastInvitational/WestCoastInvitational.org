@@ -70,9 +70,9 @@ for (const svg of document.querySelectorAll<SVGSVGElement>(".rings")) {
   });
 }
 
-// Lineup: no separator dot at the start of a wrapped line
+// Lineup and place details: no separator dot at the start of a wrapped line
 function markLineStarts() {
-  for (const tier of document.querySelectorAll<HTMLElement>(".tier")) {
+  for (const tier of document.querySelectorAll<HTMLElement>(".tier, .entry__meta")) {
     let top: number | null = null;
     for (const li of tier.children as HTMLCollectionOf<HTMLElement>) {
       li.classList.remove("line-start");

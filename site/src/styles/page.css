@@ -69,6 +69,26 @@
 .soonitem h3 { font-size: 1.2rem; font-weight: 900; font-variation-settings: "wdth" 115; }
 .soonitem p:not(.soon) { color: var(--soft); }
 
+/* roles, hotels, restaurants: a name, a line of facts, then a short description */
+/* two columns only when each gets at least 20rem, so tablets with the side menu get one */
+.entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 3rem; border-top: 3px solid var(--fg); }
+.entry { padding: 1.1rem 0 1.25rem; border-bottom: 1px solid var(--rule); display: grid; gap: .35rem; align-content: start; }
+.entry h3 { font-size: 1.2rem; font-weight: 900; font-variation-settings: "wdth" 115; line-height: 1.2; }
+.entry h3 a { color: var(--fg); text-decoration: none; }
+.entry h3 a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.entry h3 svg { display: inline; vertical-align: -.1em; margin-left: .1em; }
+.entry__nowrap { white-space: nowrap; }
+.entry__meta { display: flex; flex-wrap: wrap; gap: 0 .5rem; font-size: .95rem; }
+.entry__meta span:first-child { font-weight: 800; }
+.entry__meta span + span { color: var(--soft); }
+.entry__meta span + span::before { content: "·"; margin-right: .5rem; color: var(--soft); }
+/* site.ts marks the address when it wraps: drop the dot and keep it on its own line,
+   or it could fit back on the first line without the dot */
+.entry__meta span.line-start { flex-basis: 100%; }
+.entry__meta span.line-start::before { display: none; }
+.entry__tag { font-weight: 700; }
+.entry > p:last-child:not(.entry__meta, .entry__tag) { color: var(--soft); }
+
 .dlist { border-top: 3px solid var(--fg); }
 .dlist div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
 .dlist dt { font-weight: 800; }

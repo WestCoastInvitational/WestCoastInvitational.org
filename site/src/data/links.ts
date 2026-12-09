@@ -1,3 +1,6 @@
+// Google Voice line
+const phone = "360-340-9307";
+
 export const links = {
   signup: "https://forms.gle/B6iYPDm1uQRsfHyX7",
   volunteerForm: "https://forms.gle/xahH86PPsRmLGXjd9",
@@ -6,6 +9,8 @@ export const links = {
     "https://docs.google.com/forms/d/e/1FAIpQLScWnhZhqJCcpHEJJiMIBqT8Ya7h9Fa6kPnLI3ubsjXa5hTW2g/viewform?usp=header",
   stream: "https://youtube.com/live/VAuyBn-IWAk",
   email: "westcoastinvitationalftc@gmail.com",
+  phone,
+  phoneUrl: `tel:+1${phone.replaceAll("-", "")}`,
   instagram: "https://www.instagram.com/west.coast.invitational",
   youtube: "https://www.youtube.com/@WestCoastInvitational",
   visas: "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html/visa",

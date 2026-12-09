@@ -37,14 +37,14 @@ An offseason invitational run by the community, styled after the big internation
 
 - Static site only, no backend. Forms are Google Forms; payment goes through an external processor.
 - Required information architecture comes from the "[2027] Website Must Haves" doc: Overview (about, sponsors, countdown), Event Details, Team Info, Volunteers, Sponsors, Travel, Extras, Meet the Teams, Contact.
-- Undecided or not-yet-available (show as "announcing soon", never invent): application deadline, refund policy details, sponsors, food trucks and pizza pre-orders, hotels and attractions, workshops, team and volunteer info packets, competition manual, judging and match schedules, merch, Google Voice number, the 2027 team list, special awards.
+- Undecided or not-yet-available (show as "announcing soon", never invent): application deadline, refund policy details, sponsors, food trucks and pizza pre-orders, attractions, workshops, team and volunteer info packets, competition manual, judging and match schedules, merch, the 2027 team list, special awards.
 
 ## Brand Commitments
 
 - Name: West Coast Invitational, short form WCI.
 - Logo: use the WCI '27 logo (`site/src/assets/wci-27-white.svg`, white wordmark for dark backgrounds; `wci-27.svg` is the black original). Don't redraw it or change the sunset colors.
 - Voice: friendly, a little hype, community-run. Copyright line credits "the WCI team".
-- Contact: westcoastinvitationalftc@gmail.com · YouTube @WestCoastInvitational · Instagram @west.coast.invitational · Discord.
+- Contact: westcoastinvitationalftc@gmail.com · 360-340-9307 (Google Voice) · YouTube @WestCoastInvitational · Instagram @west.coast.invitational · Discord.
 
 ## Evidence on Hand
 
