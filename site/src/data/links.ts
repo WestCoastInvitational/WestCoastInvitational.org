@@ -1,6 +1,6 @@
 export const links = {
-  signup: "https://forms.gle/cX4nfBhYHmSySns46",
-  volunteerForm: "https://forms.gle/Gb3gx34czK2gEqRUA",
+  signup: "https://forms.gle/B6iYPDm1uQRsfHyX7",
+  volunteerForm: "https://forms.gle/xahH86PPsRmLGXjd9",
   discord: "https://discord.com/invite/JmVjbpxUj3",
   board:
     "https://docs.google.com/forms/d/e/1FAIpQLScWnhZhqJCcpHEJJiMIBqT8Ya7h9Fa6kPnLI3ubsjXa5hTW2g/viewform?usp=header",

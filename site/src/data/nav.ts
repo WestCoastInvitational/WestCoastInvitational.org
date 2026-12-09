@@ -57,6 +57,7 @@ export const sections: NavSection[] = [
     blurb: "Every role makes the day happen.",
     tone: "dusk",
     pages: [
+      { title: "Sign Up", path: "/volunteers/signup", blurb: "Sign up to volunteer at WCI '27." },
       { title: "Volunteer Packet", path: "/volunteers/packet", blurb: "The full information packet." },
       { title: "Parking & Check-In", path: "/volunteers/parking-check-in", blurb: "Where to park and where to go." },
       { title: "Volunteer Schedule", path: "/volunteers/schedule", blurb: "When volunteers are needed." },
