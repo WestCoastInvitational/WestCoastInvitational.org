@@ -1,6 +1,7 @@
 ---
 import logo from "../assets/wci-27-white.svg";
 import Rings from "./Rings.astro";
+import Email from "./Email.astro";
 import { event } from "../data/event";
 import { links } from "../data/links";
 import { sections } from "../data/nav";
@@ -13,6 +14,8 @@ const chevron = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="tr
 const explore = sections.flatMap((s) =>
   s.id === "teams" ? [s, ...s.pages.filter((p) => p.path === "/teams/list")] : [s]
 );
+// Only links that work today; the full list, with what's still to come, is on the Quick Links page.
+const liveQuick = quickItems.filter((item) => item.href);
 ---
 <footer class:list={["foot", isHome ? "foot--home" : "foot--site"]}>
   {isHome && (
@@ -26,12 +29,12 @@ const explore = sections.flatMap((s) =>
     </>
   )}
   <div class="foot__grid">
-    <details class="foot__col" open>
+    {/* Starts open on phones too: on event day these are what people reach for, one-handed. */}
+    <details class="foot__col" open data-phone-open>
       <summary><h2>Quick Links</h2><Fragment set:html={chevron} /></summary>
       <ul>
-        {quickItems.map((item) => (
-          <li>{item.href ? <a href={url(item.href)}>{item.label}</a> : <><span>{item.label}</span> <em>Soon</em></>}</li>
-        ))}
+        {liveQuick.map((item) => <li><a href={url(item.href!)}>{item.label}</a></li>)}
+        <li><a href={url("/teams/quick-links")}>All quick links</a></li>
       </ul>
     </details>
     <details class="foot__col" open>
@@ -40,20 +43,23 @@ const explore = sections.flatMap((s) =>
         {explore.map((page) => <li><a href={url(page.path)}>{page.title}</a></li>)}
       </ul>
     </details>
-    <details class="foot__col" open>
-      <summary><h2>Get in touch</h2><Fragment set:html={chevron} /></summary>
-      <ul>
-        <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
-        <li><a href={url("/discord")}>Discord</a></li>
-        <li><a href={links.instagram}>Instagram</a></li>
-        <li><a href={links.youtube}>YouTube</a></li>
-        <li><a href={links.phoneUrl}>{links.phone}</a></li>
-        <li><a href={url("/board")}>Join the WCI Board</a></li>
-      </ul>
-    </details>
+    {/* The home page lists these in its Questions section just above, so the footer doesn't repeat them there. */}
+    {!isHome && (
+      <details class="foot__col" open>
+        <summary><h2>Get in touch</h2><Fragment set:html={chevron} /></summary>
+        <ul>
+          <li><a href={`mailto:${links.email}`}><Email /></a></li>
+          <li><a href={url("/discord")}>Discord</a></li>
+          <li><a href={links.instagram}>Instagram</a></li>
+          <li><a href={links.youtube}>YouTube</a></li>
+          <li><a href={links.phoneUrl}>{links.phone}</a></li>
+          <li><a href={url("/board")}>Join the WCI Board</a></li>
+        </ul>
+      </details>
+    )}
   </div>
   <div class="foot__bar">
-    <img src={logo.src} alt="West Coast Invitational '27" width={logo.width} height={logo.height} loading="lazy" />
+    <img src={logo.src} alt="West Coast Invitational ’27" width={logo.width} height={logo.height} loading="lazy" />
     <p>{event.copyright}</p>
   </div>
 </footer>

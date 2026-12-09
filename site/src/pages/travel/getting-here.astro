@@ -1,5 +1,6 @@
 ---
 import SubPage from "../../layouts/SubPage.astro";
+import Arrow from "../../components/Arrow.astro";
 import { gettingHere } from "../../data/travel";
 import { event } from "../../data/event";
 ---
@@ -14,6 +15,6 @@ import { event } from "../../data/event";
   <section class="block">
     <h2>Driving</h2>
     <p>Free parking on site in the Foss lot.</p>
-    <div class="actions"><a class="btn btn--dusk" href={event.venue.mapUrl}>Open in Maps</a></div>
+    <div class="actions"><a class="btn btn--dusk" href={event.venue.mapUrl}>Open in Maps <Arrow dir="out" /></a></div>
   </section>
 </SubPage>

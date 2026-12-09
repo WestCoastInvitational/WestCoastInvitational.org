@@ -3,8 +3,11 @@ import SubPage from "../../layouts/SubPage.astro";
 import Arrow from "../../components/Arrow.astro";
 import { roleGroups } from "../../data/roles";
 import { url } from "../../lib/url";
+import { leavesSite } from "../../lib/offsite";
+
+const form = "/volunteer";
 ---
-<SubPage lede="Pick the roles you're interested in on the signup form.">
+<SubPage lede="Pick the roles you’re interested in on the signup form.">
   {roleGroups.map((group) => (
     <section class="block">
       <h2>{group.title}</h2>
@@ -20,6 +23,6 @@ import { url } from "../../lib/url";
     </section>
   ))}
   <div class="actions">
-    <a class="btn btn--sun" href={url("/volunteer")}>Sign up to volunteer <Arrow /></a>
+    <a class="btn btn--sun" href={url(form)}>Sign up to volunteer <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
   </div>
 </SubPage>

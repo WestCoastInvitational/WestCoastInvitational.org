@@ -17,11 +17,6 @@ export const gettingHere: TravelOption[] = [
     link: { label: "Amtrak", url: "https://www.amtrak.com" },
   },
   {
-    heading: "By ferry",
-    body: "Washington State Ferries run between Point Defiance in Tacoma and Tahlequah on Vashon Island.",
-    link: { label: "Washington State Ferries", url: "https://wsdot.com/ferries" },
-  },
-  {
     heading: "Around Tacoma",
     body: "Pierce Transit runs local buses, with connections at Tacoma Dome Station.",
     link: { label: "Pierce Transit", url: "https://www.piercetransit.org" },
@@ -33,8 +28,8 @@ export interface Place {
   address: string;
   /** Google Maps listing. */
   mapUrl: string;
-  /** Distance from Foss High School, or the neighborhood. */
-  where: string;
+  /** Distance from Foss High School, plus the drive time when known. Leave out if unknown, and put the neighborhood in notes. */
+  where?: string;
   /** Restaurants only: the kind of food and the price range. */
   food?: string;
   notes: string;
@@ -107,8 +102,7 @@ export const hotels: Place[] = [
     name: "Hampton Inn & Suites Tacoma",
     address: "8203 S Hosmer St",
     mapUrl: "https://maps.google.com/maps?cid=12356575445374429209",
-    where: "South Tacoma, off I-5",
-    notes: "Indoor pool and hot tub, kitchenettes, free breakfast, and family rooms.",
+    notes: "In South Tacoma, off I-5. Indoor pool and hot tub, kitchenettes, free breakfast, and family rooms.",
   },
 ];
 
@@ -120,7 +114,7 @@ export const hotelTips = [
 export const restaurantGroups: PlaceGroup[] = [
   {
     title: "Near Foss",
-    intro: "Quick, inexpensive spots within about a mile. Good for a lunch break.",
+    intro: "Quick, inexpensive spots within about a mile of Foss. Good for a lunch break.",
     places: [
       {
         name: "Kimchi Box",
@@ -128,7 +122,7 @@ export const restaurantGroups: PlaceGroup[] = [
         mapUrl: "https://maps.google.com/maps?cid=12997152117104742751",
         where: "0.5 mi",
         food: "Fast-casual Korean, $10–20",
-        notes: "Counter service. Open Monday to Saturday until 8:30 PM.",
+        notes: "Counter service. Open Monday to Saturday until 8:30 PM. Closed Sundays, including Sunday, July 11.",
       },
       {
         name: "Fresh Rolls Fircrest",
@@ -136,7 +130,7 @@ export const restaurantGroups: PlaceGroup[] = [
         mapUrl: "https://maps.google.com/maps?cid=14064818947159367231",
         where: "0.5 mi",
         food: "Vietnamese banh mi and rolls, $10–20",
-        notes: "Lots of vegetarian options. Open Monday to Saturday until 7 PM, closed Sunday.",
+        notes: "Lots of vegetarian options. Open Monday to Saturday until 7 PM. Closed Sundays, including Sunday, July 11.",
       },
       {
         name: "Goofy Goose Burgers & Teriyaki",
@@ -150,29 +144,26 @@ export const restaurantGroups: PlaceGroup[] = [
   },
   {
     title: "For groups",
-    intro: "Places that can handle a team or crew dinner. Most don't take reservations, so go early or send a few people ahead.",
+    intro: "Places that can handle a team or crew dinner. Most don’t take reservations, so go early or send a few people ahead.",
     places: [
       {
         name: "Tacoma Pie",
         address: "4417 6th Ave",
         mapUrl: "https://maps.google.com/maps?cid=15752484767546137118",
-        where: "Proctor District",
         food: "Detroit-style pizza, $20–30",
-        notes: "Big portions and a patio with bocce and ping pong. Busiest Friday and Saturday evenings. No reservations.",
+        notes: "In the Proctor District. Big portions and a patio with bocce and ping pong. Busiest Friday and Saturday evenings. No reservations.",
       },
       {
         name: "Engine House Bar & Grill",
         address: "611 N Pine St",
         mapUrl: "https://maps.google.com/maps?cid=17647001071061579083",
-        where: "North Tacoma",
         food: "Pizza, burgers, and nachos, $20–30",
-        notes: "A family-friendly former firehouse with a free lot and a patio. Gluten-free buns available. No reservations, and busy on weekends.",
+        notes: "In North Tacoma. A family-friendly former firehouse with a free lot and a patio. Gluten-free buns available. No reservations, and busy on weekends.",
       },
       {
         name: "Balcon Express",
         address: "3102 6th Ave",
         mapUrl: "https://maps.google.com/maps?cid=17530846691071608639",
-        where: "6th Ave",
         food: "Salvadoran and Mexican, $10–20",
         notes: "Pupusas, burritos, and tacos. Counter service, fast and cheap.",
       },
@@ -180,7 +171,6 @@ export const restaurantGroups: PlaceGroup[] = [
         name: "Chili Thai University Place",
         address: "7406 27th St W",
         mapUrl: "https://maps.google.com/maps?cid=4655743181171872900",
-        where: "University Place",
         food: "Thai, $20–30",
         notes: "Sit-down and good for groups, with lots of vegetarian and vegan dishes. Takes reservations.",
       },

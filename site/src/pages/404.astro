@@ -2,15 +2,44 @@
 import "../styles/page.css";
 import Base from "../layouts/Base.astro";
 import Rings from "../components/Rings.astro";
+import Arrow from "../components/Arrow.astro";
+import { event } from "../data/event";
+import { findPage } from "../data/nav";
 import { url } from "../lib/url";
+
+// The pages people most often come looking for. Titles come from the menu, so they always match it.
+const popular = ["/event/schedule", "/teams/signup", "/event/venue", "/teams/quick-links", "/contact"].map((path) => ({
+  path,
+  title: findPage(path).page.title,
+}));
 ---
-<Base title="Page not found · WCI '27">
-  <header class="subhead">
+<Base title={`Page not found · ${event.short}`}>
+  <header class="subhead subhead--sun">
     <div class="subhead__sun" aria-hidden="true"><Rings /></div>
     <h1 class="display subhead__title">Page not found</h1>
-    <p class="lede subhead__lede">That page may have moved. The home page and menu will get you back on track.</p>
-    <div class="actions" style="margin-top: 2rem">
-      <a class="btn btn--sun" href={url("/")}>Back to home</a>
+    <p class="lede subhead__lede">That page may have moved. Search the site, or try one of these.</p>
+    <div class="lost">
+      <div class="actions">
+        <button class="btn btn--sun" type="button" data-open-search>
+          Search the site
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.3" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" /></svg>
+        </button>
+        <a class="link" href={url("/")}>Back to home</a>
+      </div>
+      <nav aria-label="Popular pages">
+        <ul class="lost__list">
+          {popular.map((p) => <li><a href={url(p.path)}>{p.title} <Arrow size={18} /></a></li>)}
+        </ul>
+      </nav>
     </div>
   </header>
 </Base>
+
+<script>
+  // Opens the search in the nav: straight into the box on wide screens, through the menu on phones.
+  document.querySelector("[data-open-search]")?.addEventListener("click", () => {
+    const find = document.querySelector<HTMLButtonElement>(".nav__find");
+    if (find?.offsetParent) find.click();
+    else document.querySelector<HTMLInputElement>(".search__input")?.focus();
+  });
+</script>

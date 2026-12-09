@@ -7,6 +7,7 @@
   --plum: #7a3d6b;
   --rose: #c2566f;
   --coral: #f06b7a;
+  --coral-ink: #b23a52; /* coral dark enough for text on paper (5.3:1) */
   --sun: #ff9d4d;
   --paper: #fff4e6;
   --ink: #121833;
@@ -38,6 +39,7 @@ ul, ol { list-style: none; }
 
 ::selection { background: var(--sun); color: var(--ink); }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+input, textarea { caret-color: var(--sun); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--sun); color: var(--ink); padding: .6rem 1rem; border-radius: 8px; font-weight: 800; }
@@ -55,15 +57,11 @@ ul, ol { list-style: none; }
 }
 .display--sm { font-size: clamp(2rem, 4vw, 3.5rem); }
 .lede { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.5; max-width: 38ch; color: var(--on-dusk-soft); }
-.soon {
-  display: inline-block;
-  margin-top: .75rem;
-  font-size: .8rem;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--coral);
-}
+/* Headings and ledes wrap into even lines; running text never leaves one word alone on its last line */
+h1, h2, h3, h4, .lede { text-wrap: balance; }
+p, li, dt, dd, figcaption, address, blockquote { text-wrap: pretty; }
+/* "Announcing soon" looks the same everywhere: plain text in the section's soft color. The words come from data/soon.ts. */
+.soon { font-weight: 700; color: var(--soft, var(--on-dusk-soft)); }
 
 /* ---------- buttons & links ---------- */
 .btn {
@@ -80,6 +78,8 @@ ul, ol { list-style: none; }
 .btn:active { transform: translateY(0); }
 .btn svg { transition: transform .4s var(--ease); }
 .btn:hover svg { transform: translateX(4px); }
+/* ↗ leaves the site, so it nudges the way it points */
+.btn:hover .arrow--out { transform: translate(3px, -3px); }
 .btn--sun { background: var(--sun); color: var(--ink); }
 .btn--sun:hover { background: #ffb06e; }
 .btn--ghost { color: var(--paper); box-shadow: inset 0 0 0 2px rgba(255, 244, 230, .5); }
@@ -87,6 +87,12 @@ ul, ol { list-style: none; }
 .btn--dusk { background: var(--dusk); color: var(--paper); }
 .btn--dusk:hover { background: var(--dusk-2); }
 .btn--sm { padding: .55rem 1.1rem; font-size: .95rem; }
+/* phones: a little smaller, so a long label like "Open the volunteer signup form" stays on one line at 390px,
+   and wraps into two even lines rather than leaving one word alone on the narrowest screens */
+@media (max-width: 640px) {
+  .btn:not(.btn--sm) { padding: .8rem 1rem; font-size: .95rem; gap: .4rem; text-wrap: balance; }
+  .btn:not(.btn--sm) svg { width: 18px; height: 18px; flex: none; }
+}
 
 .link {
   color: inherit; font-weight: 800;
@@ -94,6 +100,8 @@ ul, ol { list-style: none; }
   text-decoration-color: var(--coral);
 }
 .link:hover { text-decoration-color: currentColor; }
+/* an email address in a sentence is one long word: let it break rather than push a phone screen sideways */
+:is(p, dd) > a[href^="mailto:"] { overflow-wrap: anywhere; }
 
 /* ---------- nav ---------- */
 .nav {
@@ -102,12 +110,19 @@ ul, ol { list-style: none; }
   padding: .9rem var(--gutter);
   transition: background-color .3s, box-shadow .3s;
 }
-.nav.is-scrolled { background: rgba(18, 24, 51, .94); box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
+/* solid, so page text never shows through behind the links */
+.nav.is-scrolled { background: var(--dusk); box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
 .nav__brand { display: block; flex: none; line-height: 0; }
 .nav__brand img { width: auto; max-width: none; height: 44px; }
 .nav__links { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
 .nav__list { display: flex; align-items: center; gap: 1.05rem; }
-.nav__item { position: relative; display: flex; align-items: center; gap: .15rem; }
+.nav__links .btn { white-space: nowrap; }
+/* just above the collapse point: tighter gaps keep the whole bar on one line */
+@media (min-width: 1280px) and (max-width: 1365px) {
+  .nav__links { gap: 1rem; }
+  .nav__list { gap: .85rem; }
+}
+.nav__item { position: relative; display: flex; align-items: center; gap: .35rem; }
 .nav__top {
   color: var(--paper); text-decoration: none; font-weight: 700; font-size: .95rem;
   text-underline-offset: .35em;
@@ -118,6 +133,8 @@ ul, ol { list-style: none; }
   background: none; border: 0; padding: .3rem .15rem; color: var(--paper); cursor: pointer; line-height: 0;
   min-width: 24px; min-height: 24px; display: grid; place-items: center;
 }
+/* ring hugs the button so it clears the last letter of the link beside it */
+.nav__more:focus-visible { outline-offset: 0; }
 .nav__more svg { transition: transform .25s var(--ease); }
 .nav__item.is-open .nav__more svg { transform: rotate(180deg); }
 .nav__drop {
@@ -130,16 +147,21 @@ ul, ol { list-style: none; }
   display: none;
 }
 .nav__item.is-open .nav__drop { display: block; }
-@media (hover: hover) and (min-width: 1201px) {
+@media (hover: hover) and (min-width: 1280px) {
   .nav__item:hover .nav__drop { display: block; }
 }
 .nav__drop a {
   display: block; padding: .5rem .7rem; border-radius: 6px;
   color: var(--paper); text-decoration: none; font-weight: 700; font-size: .95rem;
 }
+/* a page that only says "announcing soon": quieter, like on the hub cards and side menu, but still a link */
+.nav__drop a.is-soon { color: var(--on-dusk-soft); font-weight: 500; }
 .nav__drop a:hover { background: var(--dusk-2); color: var(--sun); }
 .nav__drop a[aria-current] { color: var(--sun); }
 .nav__toggle { display: none; margin-left: auto; background: none; border: 0; color: var(--paper); padding: .5rem; cursor: pointer; }
+.nav__toggle[aria-expanded="true"] .nav__icon--open,
+.nav__toggle:not([aria-expanded="true"]) .nav__icon--close { display: none; }
+.nav__find { display: none; background: none; border: 0; color: var(--paper); padding: .5rem; cursor: pointer; }
 
 /* ---------- search ---------- */
 .search { position: relative; }
@@ -164,11 +186,8 @@ ul, ol { list-style: none; }
 .search__input::placeholder { color: var(--on-dusk-soft); opacity: 1; }
 .search__input:focus { outline: none; }
 .search__input::-webkit-search-cancel-button { display: none; }
-.search__key {
-  flex: none; display: grid; place-items: center; width: 1.4rem; height: 1.4rem;
-  border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(255, 244, 230, .3);
-  font: 700 .75rem/1 inherit; color: var(--on-dusk-soft);
-}
+/* keyboard hint: just the key, no keycap badge */
+.search__key { flex: none; padding-inline: .2rem; font: inherit; font-size: .9rem; font-weight: 700; line-height: 1; color: var(--on-dusk-soft); }
 .search__field:focus-within .search__key { display: none; }
 @media (hover: none) { .search__key { display: none; } }
 
@@ -181,10 +200,7 @@ ul, ol { list-style: none; }
   border-radius: 12px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 244, 230, .12);
 }
-.search__head {
-  padding: .45rem .7rem .3rem;
-  font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dusk-soft);
-}
+.search__head { padding: .45rem .7rem .3rem; font-size: .875rem; font-weight: 700; color: var(--on-dusk-soft); }
 .search__start a {
   display: block; padding: .5rem .7rem; border-radius: 6px;
   color: var(--paper); text-decoration: none; font-weight: 700; font-size: .95rem;
@@ -196,8 +212,10 @@ ul, ol { list-style: none; }
 }
 .search__hit[aria-selected="true"] { background: var(--dusk-2); }
 .search__hit[aria-selected="true"] .search__title { color: var(--sun); }
-.search__where { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--sky); }
-.search__title { font-weight: 800; font-size: 1rem; line-height: 1.3; }
+/* "Pit Information · Team Info": the page name, then its section as plain muted text */
+.search__name { line-height: 1.3; }
+.search__title { font-weight: 800; font-size: 1rem; }
+.search__where { font-size: .875rem; font-weight: 600; color: var(--on-dusk-soft); }
 .search__snip {
   font-size: .875rem; line-height: 1.45; color: var(--on-dusk-soft);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -244,14 +262,8 @@ ul, ol { list-style: none; }
   color: var(--sun);
 }
 .foot__col ul { display: grid; gap: .6rem; }
-.foot__col a, .foot__col span { font-weight: 600; overflow-wrap: anywhere; }
-.foot__col a { color: var(--paper); text-decoration: none; text-underline-offset: .25em; }
+.foot__col a { font-weight: 600; overflow-wrap: anywhere; color: var(--paper); text-decoration: none; text-underline-offset: .25em; }
 .foot__col a:hover { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; }
-.foot__col span { color: var(--on-dusk-soft); }
-.foot__col em {
-  font-style: normal; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--coral); margin-left: .3rem;
-}
 .foot__grid + .foot__bar { border-top: 1px solid rgba(255, 244, 230, .16); }
 /* overflow: hidden ends the circles at the horizon, so their lower halves can't cover the links below */
 .foot__sunrise { position: absolute; inset: 0 0 auto 0; height: calc(var(--dome) + var(--headroom)); overflow: hidden; }
@@ -266,13 +278,10 @@ ul, ol { list-style: none; }
 .foot__bar img { width: auto; height: 52px; flex: none; }
 .foot__bar p { font-size: .85rem; color: var(--on-dusk-soft); max-width: 60ch; }
 
-/* ---------- reveal ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal { transition: transform 1s var(--ease), opacity 1s var(--ease); }
-  .reveal.is-pending { transform: translateY(28px); opacity: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* hover still changes color; nothing moves */
+  .btn:hover, .btn:hover svg, .btn:hover .arrow--out { transform: none; }
 }
 
 /* phones: the three columns become dropdowns */
@@ -296,8 +305,12 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- responsive nav ---------- */
-@media (max-width: 1200px) {
+/* the full bar needs about 1,000px; below 1280 it folds into the menu button */
+@media (max-width: 1279.98px) {
   .nav__toggle { display: block; }
+  /* search sits right beside the menu button, so it's one tap away */
+  .nav__find { display: block; margin-left: auto; }
+  .nav__find + .nav__toggle { margin-left: -1rem; }
   .nav__links {
     position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: flex-start; gap: 0;

@@ -12,7 +12,7 @@ export const teams2026: Team[] = [
   { number: "4053", name: "Mavens of Mayhem", logo: "4053.png" },
   { number: "4054", name: "Gradle Demons", logo: "4054.svg" },
   { number: "12808", name: "RevAmped Robotics", logo: "12808.jpg" },
-  { number: "16655", name: "Nutz 'n Voltz" },
+  { number: "16655", name: "Nutz ’n Voltz" },
   { number: "16750", name: "Technototes", logo: "16750.jpg" },
   { number: "23511", name: "Seattle Solvers", logo: "23511.png" },
   { number: "23849", name: "Droid Force", logo: "23849.png" },

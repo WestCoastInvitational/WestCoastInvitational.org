@@ -1,15 +1,20 @@
-import type { SoonId } from "./soon";
+import { soon, isPending, type SoonId } from "./soon";
 
+// Every extra here has a page at /extras/<slug>, a spot in the Extras menu, and a name in the lineup on /extras.
+// Until it has `details` (or one of its `items` in soon.ts is filled in), its page says "announcing soon" and
+// the menus show it muted, the same as Food Trucks & Pizza. Write the details and it shows as ready everywhere.
 export interface Extra {
   slug: string;
   title: string;
   /** Size in the lineup on the Extras page: 1 is biggest. */
   tier: 1 | 2 | 3;
-  /** Write a description here when the details are ready. */
+  /** One line for the menu and the top of its page. */
   description?: string;
-  /** Extra "announcing soon" items for this page. */
+  /** What it is, when, and where: one string per paragraph. Adding this marks the extra as ready. */
+  details?: string[];
+  /** "Announcing soon" items to list on its page (from soon.ts). */
   items?: SoonId[];
-  /** Has its own file in src/pages/extras instead of the shared "details soon" page. */
+  /** Has its own file in src/pages/extras, like photos.astro, instead of the shared page. */
   ownPage?: true;
 }
 
@@ -24,3 +29,9 @@ export const extras: Extra[] = [
   { slug: "demo-teams", title: "Demo Teams", tier: 3 },
   { slug: "student-ambassadors", title: "Student Ambassadors", tier: 3 },
 ];
+
+/** Whether an extra's page has anything on it yet besides "announcing soon". */
+export const isReady = (extra: Extra) =>
+  Boolean(extra.ownPage || extra.details?.length || extra.items?.some((id) => !isPending(soon[id])));
+
+export const extraPath = (extra: Extra) => `/extras/${extra.slug}`;

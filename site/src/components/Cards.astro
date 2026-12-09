@@ -1,17 +1,23 @@
 ---
 import Arrow from "./Arrow.astro";
-import { findPage } from "../data/nav";
+import Soon from "./Soon.astro";
+import { findPage, isSoon } from "../data/nav";
 import { url, sitePath } from "../lib/url";
 
 const { section } = findPage(sitePath(Astro.url.pathname));
 ---
 <ul class="cards">
-  {section.pages.map((p) => (
-    <li>
-      <a href={url(p.path)}>
-        <span class="cards__title">{p.title} <Arrow size={22} /></span>
-        {p.blurb && <span class="cards__blurb">{p.blurb}</span>}
-      </a>
-    </li>
-  ))}
+  {section.pages.map((p) => {
+    // Pages that only say "announcing soon" stay in the list, quieter and without the arrow.
+    const waiting = isSoon(p);
+    return (
+      <li class:list={{ "is-soon": waiting }}>
+        <a href={url(p.path)}>
+          <span class="cards__title">{p.title}{!waiting && <Arrow size={22} />}</span>
+          {p.blurb && <span class="cards__blurb">{p.blurb}</span>}
+          {waiting && <Soon />}
+        </a>
+      </li>
+    );
+  })}
 </ul>

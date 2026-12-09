@@ -1,6 +1,7 @@
 ---
 import SubPage from "../../layouts/SubPage.astro";
 import Soon from "../../components/Soon.astro";
+import Arrow from "../../components/Arrow.astro";
 import { event } from "../../data/event";
 import { schedule } from "../../data/schedule";
 import { url } from "../../lib/url";
@@ -19,7 +20,7 @@ const arrival = ["Venue opens", "Team check-in", "Robot inspection"].map((label)
     <h2>Address</h2>
     <address class="bigaddress">{venue.street}<br />{venue.cityLine}</address>
     <div class="actions">
-      <a class="btn btn--sun" href={venue.mapUrl}>Open in Maps</a>
+      <a class="btn btn--sun" href={venue.mapUrl}>Open in Maps <Arrow dir="out" /></a>
       <a class="link" href={url("/travel")}>Travel, hotels &amp; visas</a>
     </div>
   </section>
@@ -30,6 +31,7 @@ const arrival = ["Venue opens", "Team check-in", "Robot inspection"].map((label)
       <div><dt>Parking</dt><dd>Free parking on site in the Foss lot.</dd></div>
       {arrival.map((item) => <div><dt>{item.label}</dt><dd>{item.time}</dd></div>)}
     </dl>
+    <p class="block__soft">Times are Pacific Time (PT) and tentative.</p>
     <div class="actions"><a class="link" href={url("/event/schedule")}>See the full schedule</a></div>
   </section>
   <div class="soonlist">

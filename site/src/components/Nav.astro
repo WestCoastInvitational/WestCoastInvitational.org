@@ -1,6 +1,7 @@
 ---
 import logo from "../assets/wci-27-white.svg";
-import { sections } from "../data/nav";
+import { sections, isSoon } from "../data/nav";
+import { soonText } from "../data/soon";
 import { quickItems } from "../data/quick";
 import { url, sitePath } from "../lib/url";
 
@@ -9,11 +10,18 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
 ---
 <header class="nav" id="top">
   <a class="nav__brand" href={url("/")}>
-    <img src={logo.src} alt="West Coast Invitational '27" width={logo.width} height={logo.height} />
+    <img src={logo.src} alt="West Coast Invitational ’27" width={logo.width} height={logo.height} />
   </a>
+  <!-- narrow screens only: opens the menu with the cursor already in the search box (scripts/search.ts) -->
+  <button class="nav__find" type="button" aria-controls="nav-links">
+    <span class="sr-only">Search the site</span>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+  </button>
   <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">
     <span class="sr-only">Menu</span>
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    <!-- global.css shows one icon or the other from aria-expanded -->
+    <svg class="nav__icon nav__icon--open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    <svg class="nav__icon nav__icon--close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
   </button>
   <nav id="nav-links" class="nav__links" aria-label="Main">
     <ul class="nav__list">
@@ -26,7 +34,11 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
             </button>
             <ul class="nav__drop">
               {s.pages.map((p) => (
-                <li><a href={url(p.path)} aria-current={here === p.path ? "page" : undefined}>{p.title}</a></li>
+                <li>
+                  <a class:list={{ "is-soon": isSoon(p) }} href={url(p.path)} aria-current={here === p.path ? "page" : undefined}>
+                    {p.title}{isSoon(p) && <span class="sr-only">: {soonText()}</span>}
+                  </a>
+                </li>
               ))}
             </ul>
           )}
@@ -45,10 +57,11 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
           spellcheck="false"
           role="combobox"
           aria-expanded="false"
-          aria-controls="search-panel"
+          aria-controls="search-results"
           aria-autocomplete="list"
+          aria-keyshortcuts="/ Control+K Meta+K"
         />
-        <kbd class="search__key" aria-hidden="true">/</kbd>
+        <kbd class="search__key" aria-hidden="true" title="Press / to search">/</kbd>
       </label>
       <div class="search__panel" id="search-panel" hidden>
         <div class="search__start">
@@ -60,10 +73,10 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
             <li><a href={url("/teams/quick-links")}>All quick links</a></li>
           </ul>
         </div>
-        <ul class="search__results" role="listbox" aria-label="Search results"></ul>
         <p class="search__status" aria-live="polite"></p>
+        <ul class="search__results" id="search-results" role="listbox" aria-label="Search results"></ul>
       </div>
     </div>
-    <a class="btn btn--sun btn--sm" href={url("/signup")}>Sign up</a>
+    <a class="btn btn--sun btn--sm" href={url("/signup")}>Team signup</a>
   </nav>
 </header>

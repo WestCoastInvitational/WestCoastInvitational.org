@@ -2,14 +2,20 @@
 import SubPage from "../../layouts/SubPage.astro";
 import Arrow from "../../components/Arrow.astro";
 import { event } from "../../data/event";
+import { schedule } from "../../data/schedule";
 import { url } from "../../lib/url";
+import { leavesSite } from "../../lib/offsite";
+
+const form = "/volunteer";
+const arrive = schedule.find((s) => s.label === "Volunteers arrive");
+if (!arrive) throw new Error('Schedule is missing "Volunteers arrive"');
 ---
-<SubPage lede="Signups are open now.">
+<SubPage lede={`Volunteer signups for ${event.short} are open now.`}>
   <section class="block">
-    <h2>Sign up</h2>
+    <h2>Volunteer signup form</h2>
     <p>Fill out the volunteer signup form to help run {event.short}.</p>
     <div class="actions">
-      <a class="btn btn--sun" href={url("/volunteer")}>Open the volunteer form <Arrow /></a>
+      <a class="btn btn--sun" href={url(form)}>Open the volunteer signup form <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
     </div>
   </section>
   <section class="block">
@@ -17,7 +23,7 @@ import { url } from "../../lib/url";
     <dl class="dlist">
       <div><dt>Dates</dt><dd>{event.dates}</dd></div>
       <div><dt>Venue</dt><dd>{event.venue.name}, {event.venue.city}</dd></div>
-      <div><dt>Arrival</dt><dd>7:30–8:00 AM (tentative). <a class="link" href={url("/volunteers/schedule")}>See volunteer schedule</a></dd></div>
+      <div><dt>Arrival</dt><dd>{arrive.time} PT (tentative). <a class="link" href={url("/volunteers/schedule")}>See volunteer schedule</a></dd></div>
       <div><dt>Roles</dt><dd>Referees, queuers, inspectors, emcees, and setup crew. <a class="link" href={url("/volunteers/roles")}>See roles</a></dd></div>
     </dl>
   </section>

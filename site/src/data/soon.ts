@@ -1,10 +1,19 @@
 // One place to fill in what's still "announcing soon".
 // Add `text` to show a sentence, or `url` to show a link. Leave both out and it says "Announcing soon".
+// Labels are sentence case, and "signup" is the noun ("Signup deadline"), "sign up" the verb.
 export interface SoonItem {
   label: string;
   text?: string;
   url?: string;
 }
+
+/** The only wording the site uses for something that isn't ready: sentence case, no period. */
+export function soonText(subject?: string) {
+  return subject ? `${subject} announcing soon` : "Announcing soon";
+}
+
+/** True while an item has neither text nor a link. */
+export const isPending = (item: SoonItem) => !item.text && !item.url;
 
 export const soon = {
   days: { label: "Schedule for each day" },
@@ -35,7 +44,7 @@ export const soon = {
   volunteerShifts: { label: "Volunteer shift times" },
   attractions: { label: "Attractions" },
   tours: { label: "Tours" },
-  workshopSignup: { label: "Workshop sign-up" },
+  workshopSignup: { label: "Workshop signup" },
   currentWorkshops: { label: "Current workshops" },
   workshopSchedule: { label: "Workshop schedule" },
 } satisfies Record<string, SoonItem>;

@@ -3,6 +3,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import { event } from "../data/event";
 import { url } from "../lib/url";
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 }
 const {
   title,
-  description = "An annual offseason FIRST Tech Challenge competition. July 10–11, 2027 at Foss High School, Tacoma, WA.",
+  description = `An annual offseason FIRST Tech Challenge competition. ${event.dates} at ${event.venue.name}, ${event.venue.city}.`,
 } = Astro.props;
 
 const noindex = import.meta.env.PUBLIC_NOINDEX === "true";

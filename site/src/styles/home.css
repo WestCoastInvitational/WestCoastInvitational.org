@@ -21,7 +21,8 @@
   height: var(--sea);
   background: var(--sky);
 }
-.hero__copy { max-width: 64rem; pointer-events: none; }
+/* a size container, so the title is sized to the real column (cqi), not the window */
+.hero__copy { width: 100%; max-width: 64rem; pointer-events: none; container-type: inline-size; }
 /* the empty space beside the words must not block the sunset */
 .hero__copy > * { pointer-events: auto; width: fit-content; max-width: 100%; }
 .hero__title {
@@ -30,18 +31,23 @@
   line-height: .84;
   letter-spacing: -.02em;
   display: flex; flex-direction: column;
-  --measure: min(64rem, 100vw - 2 * var(--gutter));
+  /* one scale for all three lines, set by INVITATIONAL (9.24em wide at wdth 125): it fills the column,
+     or 12svh on short screens so the hero still fits one screen */
+  --u: min(100cqi / 9.4, 12svh);
 }
-.hero__title .l1 { font-size: min(9rem, var(--measure) / 6.2, 13svh); font-variation-settings: "wdth" 125; }
-.hero__title .l2 { font-size: min(7rem, var(--measure) / 9.4, 12svh); font-variation-settings: "wdth" 125; }
-.hero__title .l3 { font-size: min(10.5rem, var(--measure) / 4.6, 15svh); font-variation-settings: "wdth" 125; color: var(--sun); line-height: .8; }
+/* WEST COAST is 8.7em wide, so at 1.06× it lines up with INVITATIONAL: one flush block, never a wrapped line */
+.hero__title .l1 { font-size: calc(var(--u) * 1.06); font-variation-settings: "wdth" 125; }
+.hero__title .l2 { font-size: var(--u); font-variation-settings: "wdth" 125; }
+/* ’27 is the loudest line: twice the scale, held to 15svh where the screen is short */
+.hero__title .l3 { font-size: min(10.5rem, var(--u) * 2, 15svh); font-variation-settings: "wdth" 125; color: var(--sun); line-height: .8; }
 .hero__when {
   margin-top: 1.6rem;
   font-weight: 800; font-size: clamp(1.1rem, 1.8vw, 1.5rem);
   font-variation-settings: "wdth" 110;
   display: flex; flex-wrap: wrap; gap: .25rem .8rem;
+  text-wrap: balance;
 }
-.hero__when span { color: var(--coral); }
+.hero__sep { color: var(--coral); }
 
 .countdown { margin-top: 1.8rem; display: flex; gap: clamp(1rem, 2.6vw, 2.25rem); }
 .countdown div { display: flex; flex-direction: column; }
@@ -71,7 +77,6 @@
 .about__intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem 4rem; align-items: end; }
 /* "WASHINGTON'S" is the longest word; keep it inside a phone screen */
 .about__side { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); justify-items: start; }
-.about__logo { width: clamp(15rem, 25vw, 22rem); height: auto; }
 .about__intro .display { font-size: min(clamp(2.6rem, 6.4vw, 6rem), (100vw - 2 * var(--gutter)) / 10.5); }
 /* three rows of different heights, drifting at different speeds */
 .gallery {
@@ -93,7 +98,7 @@
 /* covers the gap after each photo, so the cursor is always on a photo */
 .gallery__photo::after { content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: var(--gap); }
 .gallery__photo:focus-visible { outline-offset: -3px; }
-.gallery__clip { display: block; height: 100%; overflow: hidden; border-radius: 14px; background: var(--dusk-2); }
+.gallery__clip { display: block; height: 100%; overflow: hidden; border-radius: 14px; background: linear-gradient(rgba(255, 244, 230, .06), rgba(255, 244, 230, .02)); } /* faint stand-in while a photo loads */
 /* photos sit slightly zoomed in, so hovering can zoom out to show more */
 .gallery__photo img { width: auto; max-width: none; height: 100%; scale: 1.14; transition: scale .7s var(--ease); }
 .gallery__photo:focus-visible img { scale: 1; }
@@ -124,11 +129,6 @@
 }
 .backers__list li > a:hover { transform: translateY(-3px); }
 .backers__list img { width: auto; height: 3.25rem; max-width: 100%; }
-.backers__list .backers__open a {
-  background: none; color: var(--on-dusk-soft);
-  box-shadow: inset 0 0 0 2px var(--dusk-2); font-variation-settings: "wdth" 110;
-}
-.backers__list .backers__open a:hover { color: var(--sun); box-shadow: inset 0 0 0 2px var(--sun); }
 
 /* ---------- at a glance (paper) ---------- */
 .glance { background: var(--paper); color: var(--ink); padding: var(--section-pad) var(--gutter); }
@@ -140,7 +140,7 @@
   display: block;
   font-weight: 900; font-variation-settings: "wdth" 125;
   font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1;
-  color: var(--coral);
+  color: var(--coral-ink); /* coral on paper is 2.7:1; this one is 5.3:1 */
   margin-bottom: 1rem;
 }
 .steps h3 { font-size: 1.5rem; font-weight: 900; font-variation-settings: "wdth" 115; margin-bottom: .5rem; }
@@ -152,9 +152,12 @@
   padding: var(--section-pad) var(--gutter) clamp(1rem, 2vw, 2rem);
   display: grid; grid-template-columns: 1fr 1.5fr; gap: 2.5rem 5rem; align-items: start;
 }
+/* "QUESTIONS?" is one 8.5em word; keep it inside a 360px phone */
+.ask .display { font-size: min(clamp(2.6rem, 6.4vw, 6rem), (100vw - 2 * var(--gutter)) / 8.6); }
 .ask__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.25rem; }
 .ask__row .lede { flex: 1 1 18rem; }
-.ask__row .btn { flex: none; }
+/* it wraps to its own line before it shrinks; on the narrowest phones the label wraps instead of pushing the page sideways */
+.ask__row .btn { flex: 0 1 auto; text-wrap: balance; }
 .ask__list { border-top: 2px solid var(--dusk-2); }
 .ask__list li { border-bottom: 2px solid var(--dusk-2); display: flex; justify-content: space-between; align-items: center; }
 .ask__list a, .ask__list li > span {
@@ -170,6 +173,8 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee__track { animation: none; }
   .sunset { transform: none !important; }
+  .ask__list a:hover { padding-left: 0; }
+  .backers__list li > a:hover { transform: none; }
 }
 
 /* ---------- responsive ---------- */
@@ -195,9 +200,10 @@
 }
 @media (max-width: 640px) {
   .hero { --sea: 4.5rem; padding-bottom: calc(var(--sea) + 3rem); padding-top: 6.5rem; }
+  /* date above venue, so the separator can't dangle at the end of a line */
+  .hero__when { flex-direction: column; }
+  .hero__sep { display: none; }
   .hero__actions { margin-top: 1.75rem; gap: .6rem; }
-  .hero__actions .btn { padding: .8rem 1rem; font-size: .95rem; gap: .4rem; }
-  .hero__actions .btn svg { width: 18px; height: 18px; }
   .steps { grid-template-columns: 1fr; }
   .steps li { padding-right: 0; }
   .steps li:not(:last-child) { padding-bottom: 2rem; border-bottom: 1px solid rgba(18, 24, 51, .18); }

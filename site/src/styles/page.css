@@ -1,18 +1,22 @@
 /* ---------- color tones: each section owns a whole color ---------- */
 [data-tone] { background: var(--bg); color: var(--fg); }
-[data-tone="dusk"] { --bg: var(--dusk); --fg: var(--paper); --soft: var(--on-dusk-soft); --rule: rgba(255, 244, 230, .16); --accent: var(--sun); --flag: var(--coral); }
-[data-tone="dusk-2"] { --bg: var(--dusk-2); --fg: var(--paper); --soft: var(--on-dusk-soft); --rule: rgba(255, 244, 230, .16); --accent: var(--sun); --flag: var(--coral); }
-[data-tone="paper"] { --bg: var(--paper); --fg: var(--ink); --soft: var(--ink-soft); --rule: rgba(18, 24, 51, .18); --accent: #b23a52; --flag: #b23a52; }
-[data-tone="sky"] { --bg: var(--sky); --fg: var(--ink); --soft: #10263f; --rule: rgba(18, 24, 51, .28); --accent: var(--dusk); --flag: var(--dusk); }
-[data-tone="ocean"] { --bg: var(--ocean); --fg: var(--paper); --soft: #d3dcf2; --rule: rgba(255, 244, 230, .2); --accent: var(--sky); --flag: var(--sun); }
-[data-tone="white"] { --bg: #fff; --fg: var(--ink); --soft: var(--ink-soft); --rule: rgba(18, 24, 51, .14); --accent: var(--coral); --flag: #b23a52; }
+[data-tone="dusk"] { --bg: var(--dusk); --fg: var(--paper); --soft: var(--on-dusk-soft); --rule: rgba(255, 244, 230, .16); --accent: var(--sun); }
+[data-tone="dusk-2"] { --bg: var(--dusk-2); --fg: var(--paper); --soft: var(--on-dusk-soft); --rule: rgba(255, 244, 230, .16); --accent: var(--sun); }
+[data-tone="paper"] { --bg: var(--paper); --fg: var(--ink); --soft: var(--ink-soft); --rule: rgba(18, 24, 51, .18); --accent: var(--coral-ink); }
+[data-tone="sky"] { --bg: var(--sky); --fg: var(--ink); --soft: #10263f; --rule: rgba(18, 24, 51, .28); --accent: var(--dusk); }
+[data-tone="ocean"] { --bg: var(--ocean); --fg: var(--paper); --soft: #d3dcf2; --rule: rgba(255, 244, 230, .2); --accent: var(--sky); }
+/* text accents on white use coral-ink (coral is under 3:1 there); the horizon band keeps the brighter coral */
+[data-tone="white"] { --bg: #fff; --fg: var(--ink); --soft: var(--ink-soft); --rule: rgba(18, 24, 51, .14); --accent: var(--coral-ink); --band: var(--coral); }
 
 /* ---------- page header ---------- */
+/* Sub-pages end at a flat horizon (the top of .sub below). Only the 404 keeps a setting sun: .subhead--sun */
 .subhead {
   position: relative; overflow: hidden; isolation: isolate;
   padding: 8rem var(--gutter) clamp(3.5rem, 7vw, 6rem);
-  --size: clamp(20rem, 46vw, 40rem);
+  --size: 0px;
+  container-type: inline-size; /* so the title measures the real line (cqi), not the window */
 }
+.subhead--sun { --size: clamp(20rem, 46vw, 40rem); }
 .subhead__sun {
   position: absolute; z-index: -1;
   right: -4vmin; bottom: calc(var(--size) / -2);
@@ -22,19 +26,26 @@
 .crumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .55rem; font-size: .9rem; font-weight: 700; color: var(--on-dusk-soft); }
 .crumbs li + li::before { content: "/"; margin-right: .55rem; color: var(--coral); }
 .crumbs a { color: var(--paper); text-underline-offset: .25em; }
-/* keep the words clear of the sunset */
+/* a 44px tap target that doesn't move the line */
+.crumbs a { display: inline-block; padding-block: .875rem; margin-block: -.875rem; }
+/* One title size per screen width (--h1). A long title wraps onto balanced lines instead of shrinking;
+   only a single word too wide for the line (--longest, its width in em, set by SubPage.astro) brings the
+   size down, just enough to keep it whole. --avail keeps the words clear of the sunset, when there is one. */
 .display.subhead__title {
-  --avail: calc(100vw - 2 * var(--gutter) - var(--size) * .8);
+  --avail: calc(100cqi - var(--size) * .8);
+  --h1: clamp(2.6rem, 6.4vw, 6rem);
   margin-top: 1.25rem;
   width: fit-content;
   max-width: var(--avail);
-  font-size: min(clamp(2.6rem, 6.4vw, 6rem), calc(var(--avail) / var(--longest, 10)));
+  font-size: min(var(--h1), var(--avail) / var(--longest, 10));
 }
-.lede.subhead__lede { margin-top: 1.25rem; width: fit-content; max-width: min(38ch, calc(100% - var(--size) * .8)); }
+/* pretty, not balance: balance on a fit-content box squeezes a one-sentence lede into a narrow two-line column */
+.lede.subhead__lede { margin-top: 1.25rem; width: fit-content; max-width: min(52ch, calc(100% - var(--size) * .8)); text-wrap: pretty; }
 .crumbs { width: fit-content; }
 
 /* ---------- layout ---------- */
-.sub { padding: var(--section-pad) var(--gutter); }
+/* the horizon: a flat band where the dusk header meets the section's own color */
+.sub { padding: var(--section-pad) var(--gutter); border-top: .375rem solid var(--band, var(--accent)); }
 .sub__grid { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem clamp(3rem, 7vw, 7rem); align-items: start; }
 .sub__grid--solo { grid-template-columns: minmax(0, 1fr); }
 .sub__side { position: sticky; top: 6rem; }
@@ -46,6 +57,7 @@
 .sub__side li { border-bottom: 1px solid var(--rule); }
 .sub__side li a { display: block; padding: .6rem 0; color: var(--fg); text-decoration: none; font-weight: 600; }
 .sub__side li a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.sub__side li a.is-soon { color: var(--soft); font-weight: 500; }
 .sub__side li a[aria-current] { font-weight: 900; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .sub__main { display: grid; gap: clamp(2rem, 3.5vw, 2.75rem); max-width: 56rem; min-width: 0; }
 .sub__grid--solo .sub__main { max-width: none; }
@@ -58,15 +70,18 @@
 }
 .block p, .bullets li { max-width: 62ch; }
 .block__soft { color: var(--soft); }
-.block .link { text-decoration-color: var(--accent); }
-.block .soon, .soonitem .soon { color: var(--flag); margin-top: 0; }
+.sub .link { text-decoration-color: var(--accent); }
 .bullets { display: grid; gap: .5rem; list-style: disc; padding-left: 1.25rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: .5rem; }
+/* a text link beside a button gets a 44px tap target without changing the row */
+.actions .link { padding-block: .7rem; margin-block: -.7rem; }
 
 .soonlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; border-top: 3px solid var(--fg); }
 .soonlist--one { grid-template-columns: minmax(0, 1fr); }
+/* an odd one out takes the whole last row, so the rules never stop short at an empty cell */
+.soonlist > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .soonitem { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); display: grid; gap: .3rem; align-content: start; }
-.soonitem h3 { font-size: 1.2rem; font-weight: 900; font-variation-settings: "wdth" 115; }
+.soonitem :is(h2, h3) { font-size: 1.2rem; font-weight: 900; font-variation-settings: "wdth" 115; }
 .soonitem p:not(.soon) { color: var(--soft); }
 
 /* roles, hotels, restaurants: a name, a line of facts, then a short description */
@@ -79,8 +94,9 @@
 .entry h3 svg { display: inline; vertical-align: -.1em; margin-left: .1em; }
 .entry__nowrap { white-space: nowrap; }
 .entry__meta { display: flex; flex-wrap: wrap; gap: 0 .5rem; font-size: .95rem; }
-.entry__meta span:first-child { font-weight: 800; }
-.entry__meta span + span { color: var(--soft); }
+/* the distance is the fact people scan for; the address is quieter, even when it's the only fact */
+.entry__where { font-weight: 800; }
+.entry__address { color: var(--soft); }
 .entry__meta span + span::before { content: "·"; margin-right: .5rem; color: var(--soft); }
 /* site.ts marks the address when it wraps: drop the dot and keep it on its own line,
    or it could fit back on the first line without the dot */
@@ -89,29 +105,73 @@
 .entry__tag { font-weight: 700; }
 .entry > p:last-child:not(.entry__meta, .entry__tag) { color: var(--soft); }
 
-.dlist { border-top: 3px solid var(--fg); }
+/* times line up in a column, so the whole list uses tabular figures */
+.dlist { border-top: 3px solid var(--fg); font-variant-numeric: tabular-nums; }
 .dlist div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
 .dlist dt { font-weight: 800; }
 .dlist time { white-space: nowrap; }
 .dlist dt time { display: block; margin-top: .15rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--soft); }
-.dlist dd { color: var(--soft); }
-.dlist a { color: var(--fg); font-weight: 900; }
+.dlist dd { color: var(--soft); max-width: 62ch; }
+/* links in a sentence use .link; here they just keep the full text color against the softer description */
+.dlist a { color: var(--fg); }
 
 .bigaddress { font-style: normal; font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 800; line-height: 1.25; }
 .mapframe { width: 100%; height: clamp(18rem, 40vw, 28rem); border: 0; border-radius: 14px; display: block; }
 
-.photo { position: relative; }
-.photo img { width: 100%; height: clamp(16rem, 36vw, 30rem); object-fit: cover; border-radius: 14px; }
-.photo figcaption {
-  position: absolute; left: 1rem; bottom: 1rem;
-  background: rgba(18, 24, 51, .82); color: var(--paper);
-  font-size: .8rem; font-weight: 700; padding: .35rem .7rem; border-radius: 6px;
+/* --focus on the figure keeps a photo's subject in the crop, like style="--focus: 50% 30%" */
+.photo img { width: 100%; height: clamp(16rem, 36vw, 30rem); object-fit: cover; object-position: var(--focus, 50% 50%); border-radius: 14px; }
+.photo figcaption { margin-top: .7rem; font-size: .9rem; font-weight: 600; color: var(--soft); }
+
+/* ---------- hub answer: what most people open the section for, ahead of the cards ---------- */
+/* the answer on the left, its facts and action on the right; the extra space below sets it apart from the cards */
+.answer {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); align-items: start;
+  padding-bottom: clamp(.5rem, 2.5vw, 2rem);
+}
+.answer__lead, .answer__body { display: grid; gap: 1rem; align-content: start; }
+.answer__address { font-style: normal; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 800; line-height: 1.25; }
+/* every row shares one label column, as wide as the longest label in this list */
+.answer__facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 1.5rem; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.answer__facts div {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 9rem minmax(0, 1fr); grid-template-columns: subgrid;
+  row-gap: .15rem; align-items: baseline; padding: .75rem 0; border-bottom: 1px solid var(--rule);
+}
+.answer__facts dt { font-weight: 700; color: var(--soft); }
+.answer__facts dd { font-weight: 800; font-size: 1.1rem; line-height: 1.35; max-width: 46ch; }
+/* sentences rather than short values: text weight, so a column of them doesn't shout */
+.answer__facts--text dd { font-weight: 500; font-size: 1.05rem; }
+.answer__note { color: var(--soft); max-width: 52ch; }
+.answer .actions { margin-top: .25rem; }
+
+/* a portrait photo sits beside the answer on wide screens, and after the cards on narrow ones */
+.hub { display: grid; gap: clamp(2rem, 3.5vw, 2.75rem); }
+@media (min-width: 901px) {
+  .hub--side {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-areas: "answer photo" "cards cards";
+    column-gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
+  }
+  /* centred against the photo, so neither leaves a hole under the other */
+  .hub--side > .answer { grid-area: answer; grid-template-columns: minmax(0, 1fr); align-self: center; padding-bottom: 0; }
+  .hub--side > .cards { grid-area: cards; }
+  .hub--side > .photo { grid-area: photo; }
+  .hub--side > .photo img { height: clamp(18rem, 28vw, 26rem); }
 }
 
 /* ---------- section index cards ---------- */
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3.5rem); border-top: 3px solid var(--fg); }
+/* Two across, then three across on six tracks for wide screens. Cards left over for the last row
+   share it, so no cell sits empty: two get half each, and one pairs up with the card before it. */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3.5rem); border-top: 3px solid var(--fg); }
 .cards li { border-bottom: 1px solid var(--rule); }
-.cards a { display: grid; gap: .4rem; height: 100%; padding: 1.5rem 0 1.75rem; color: var(--fg); text-decoration: none; }
+.cards li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 1081px) {
+  .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cards li, .cards li:last-child:nth-child(odd) { grid-column: span 2; }
+  .cards li:nth-child(3n+1):nth-last-child(2),
+  .cards li:nth-child(3n+1):nth-last-child(2) ~ li,
+  .cards li:nth-child(3n+1):nth-last-child(4),
+  .cards li:nth-child(3n+1):nth-last-child(4) ~ li { grid-column: span 3; }
+}
+.cards a { display: grid; gap: .4rem; align-content: start; height: 100%; padding: 1.5rem 0 1.75rem; color: var(--fg); text-decoration: none; }
 .cards__title {
   display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem;
   font-weight: 900; font-variation-settings: "wdth" 118; text-transform: uppercase;
@@ -121,13 +181,22 @@
 .cards a:hover .cards__title svg { transform: translateX(5px); }
 .cards a:hover .cards__title { color: var(--accent); }
 .cards__blurb { color: var(--soft); }
+.cards .is-soon .cards__title { color: var(--soft); }
 
 /* ---------- previous / next ---------- */
-.pager { display: flex; justify-content: space-between; gap: 2rem; padding-top: 1.75rem; border-top: 3px solid var(--fg); }
-.pager a { color: var(--fg); text-decoration: none; font-weight: 900; font-size: 1.15rem; font-variation-settings: "wdth" 112; display: inline-flex; flex-wrap: wrap; align-items: center; gap: .15rem .45rem; }
+/* on narrow phones two long titles can't share a line: next drops below previous instead of pushing the page sideways */
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 2rem; padding-top: 1.75rem; border-top: 3px solid var(--fg); }
+/* the title wraps beside its arrow, so the arrow never ends up alone on a line */
+.pager a {
+  display: inline-flex; align-items: center; gap: .5rem;
+  color: var(--fg); text-decoration: none; font-weight: 900; font-size: 1.15rem; line-height: 1.25; font-variation-settings: "wdth" 112;
+  padding-block: .7rem; margin-block: -.7rem; /* a 44px tap target without moving the line */
+}
 .pager a:hover { color: var(--accent); }
-.pager span:not(:empty) { flex-basis: 100%; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); font-variation-settings: "wdth" 100; }
-.pager__next { text-align: right; justify-content: flex-end; }
+.pager svg { flex: none; transition: translate .4s var(--ease); }
+.pager__prev:hover svg { translate: -4px 0; }
+.pager__next { margin-left: auto; text-align: right; }
+.pager__next:hover svg { translate: 4px 0; }
 
 /* ---------- schedule ---------- */
 .timeline { border-top: 3px solid var(--fg); }
@@ -147,20 +216,56 @@
 }
 .quick__list a { color: var(--fg); text-decoration: none; overflow-wrap: anywhere; }
 .quick__list a:hover { color: var(--accent); }
-.quick__list li > span { color: var(--soft); }
-.quick__list em { font-style: normal; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--flag); }
+.quick__list li > span { color: var(--soft); gap: 1rem; }
+.quick__list .soon { font-size: 1rem; font-variation-settings: normal; white-space: nowrap; }
+
+/* ---------- 404: search, then the pages people look for most ---------- */
+.lost { display: grid; gap: 1.75rem; margin-top: 2rem; max-width: min(30rem, calc(100% - var(--size) * .8)); }
+.lost button.btn { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+.lost__list { border-top: 1px solid rgba(255, 244, 230, .16); }
+.lost__list a {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3rem; padding: .5rem 0;
+  border-bottom: 1px solid rgba(255, 244, 230, .16);
+  color: var(--paper); text-decoration: none; font-weight: 800; font-size: 1.1rem; font-variation-settings: "wdth" 110;
+}
+.lost__list a:hover { color: var(--sun); }
+.lost__list svg { flex: none; transition: translate .4s var(--ease); }
+.lost__list a:hover svg { translate: 4px 0; }
+@media (max-width: 640px) {
+  .lost { max-width: none; }
+}
 
 /* ---------- extras lineup ---------- */
-.lineup { display: flex; flex-direction: column; align-items: center; gap: .2em; text-align: center; text-transform: uppercase; font-weight: 900; font-variation-settings: "wdth" 125; line-height: 1; }
-.tier { display: flex; flex-wrap: wrap; justify-content: center; gap: .1em .9em; }
-.lineup li { display: flex; align-items: center; gap: .9em; }
-.lineup li + li::before { content: ""; width: .28em; height: .28em; border-radius: 50%; background: currentColor; }
-.lineup li.line-start::before { display: none; }
-.lineup a { display: inline-flex; align-items: center; min-height: 24px; color: inherit; text-decoration: none; text-decoration-thickness: .08em; text-underline-offset: .12em; }
-.lineup a:hover { text-decoration: underline; }
-.lineup .t1 { font-size: clamp(2.4rem, 7vw, 6rem); }
-.lineup .t2 { font-size: clamp(1.6rem, 4vw, 3.4rem); color: var(--accent); }
-.lineup .t3 { font-size: clamp(1.15rem, 2.4vw, 2rem); color: var(--soft); }
+/* A festival poster: the headliners fill the width, and each tier below is a step smaller.
+   Narrow: one name per line, sized so the longest name in each tier just fits.
+   Wide: the headliners on one line, the rest balanced so no name is left alone on a line.
+   Tier widths in em (--line, --longest, --t1-*) come from extras/index.astro. */
+.lineup {
+  container-type: inline-size;
+  display: grid; justify-items: center; row-gap: clamp(.3rem, 1vw, .7rem);
+  text-align: center; text-transform: uppercase; font-weight: 900; font-variation-settings: "wdth" 125; line-height: 1;
+}
+.tier { display: grid; justify-items: center; row-gap: .1em; max-width: 100%; }
+.tier li { white-space: nowrap; }
+.lineup .t1 { font-size: min(6rem, 100cqi / var(--t1-longest)); }
+.lineup .t2 { font-size: min(100cqi / var(--t1-longest) * .62, 100cqi / var(--longest)); color: var(--accent); }
+.lineup .t3 { font-size: min(100cqi / var(--t1-longest) * .48, 100cqi / var(--longest)); color: var(--soft); }
+@container (min-width: 60rem) {
+  .tier { display: block; text-wrap: balance; line-height: 1.15; }
+  /* top-aligned: a baseline would come from the empty dot and drop the name, and site.ts would read that as a new line */
+  .tier li { display: inline-flex; align-items: center; vertical-align: top; }
+  /* the left margin is short by one word space: the space between names already sits there */
+  .tier li + li::before { content: ""; flex: none; width: .28em; height: .28em; margin: 0 .8em 0 .51em; border-radius: 50%; background: currentColor; }
+  .tier li.line-start::before { display: none; }
+  .lineup .t1 { font-size: min(6rem, 100cqi / var(--line)); }
+  .lineup .t2 { font-size: min(4.2rem, 100cqi / var(--t1-line) * .7); }
+  .lineup .t3 { font-size: min(3.3rem, 100cqi / var(--t1-line) * .55); }
+}
+.lineup a {
+  display: inline-flex; align-items: center; min-height: 24px; color: inherit;
+  text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .06em; text-underline-offset: .12em;
+}
+.lineup a:hover { text-decoration-color: currentColor; }
 .lineup__note { text-align: center; font-weight: 700; }
 
 /* ---------- meet the teams ---------- */
@@ -191,25 +296,34 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .photogrid__photo img { transition: none; }
+  .cards a:hover .cards__title svg { transform: none; }
+  .pager a:hover svg, .lost__list a:hover svg { translate: none; }
 }
 
+@media (min-width: 1081px) {
+  /* exactly three "announcing soon" items fit on one line */
+  .soonlist:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .soonlist:has(> :nth-child(3):last-child) > * { grid-column: auto; }
+}
 @media (max-width: 1080px) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .teamgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
+  .answer { grid-template-columns: minmax(0, 1fr); }
   .sub__grid { grid-template-columns: minmax(0, 1fr); }
   .sub__side { position: static; order: 2; }
   .sub__main { max-width: none; }
 }
 @media (max-width: 640px) {
+  .subhead { padding-top: 6.5rem; }
   /* the sun moves below the words instead of beside them */
-  .subhead { padding-top: 6.5rem; padding-bottom: calc(var(--size) / 2 + 1.5rem); --size: 10rem; }
+  .subhead--sun { padding-bottom: calc(var(--size) / 2 + 1.5rem); --size: 10rem; }
   .subhead__sun { right: 1rem; --rise: -80px; }
   .lede.subhead__lede { max-width: none; }
+  /* phones: one size that keeps any word up to 10.25em whole (every title word but "International") */
   .display.subhead__title {
-    --avail: calc(100vw - 2 * var(--gutter));
-    font-size: min(clamp(2.1rem, 10.5vw, 2.6rem), calc(var(--avail) / var(--longest, 10)));
+    --avail: 100cqi;
+    --h1: min(2.6rem, 100cqi / 10.25);
   }
   .quick__list a[href^="mailto"] { font-size: min(1.05rem, 4.1vw); font-variation-settings: "wdth" 88; }
   .cards, .quick__list, .soonlist { grid-template-columns: minmax(0, 1fr); }
@@ -218,12 +332,8 @@
   .photogrid__photo { border-radius: 8px; }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
   .dlist div { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
-  /* long page names wrap here, and the arrow would land alone on its own line */
-  .pager__next svg { display: none; }
-  .tier { flex-direction: column; align-items: center; gap: .15em; }
-  .lineup li + li::before { display: none; }
-  .lineup .t1 { font-size: min(2.4rem, 9vw); }
-  .lineup .t2 { font-size: min(1.6rem, 6.2vw); }
+  /* sentences get the full width, under their label */
+  .answer__facts--text :is(dt, dd) { grid-column: 1 / -1; }
 }
 
 /* ---------- sponsors ---------- */
@@ -233,7 +343,7 @@
 .sponsortier a { display: block; color: var(--fg); font-weight: 800; }
 .sponsortier img { display: block; width: auto; height: var(--logo-h, 4.5rem); max-width: min(22rem, 80vw); }
 .sponsortier--presenting { --logo-h: 7rem; }
-.sponsortier .soon { color: var(--flag); font-weight: 700; }
 .sponsorcta { display: grid; justify-items: center; gap: 1rem; text-align: center; }
 .sponsorcta h2 { font-weight: 900; font-variation-settings: "wdth" 120; text-transform: uppercase; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.05; }
 .sponsorcta p { color: var(--soft); max-width: 46ch; }
+.sponsorcta .actions { justify-content: center; }

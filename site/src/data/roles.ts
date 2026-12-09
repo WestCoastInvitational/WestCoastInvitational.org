@@ -24,7 +24,7 @@ export const roleGroups: RoleGroup[] = [
       { name: "Lead Robot Inspector", description: "Runs inspection and manages the other inspectors." },
       {
         name: "Inspection Manager",
-        description: "Supports the Lead Robot Inspector by handling inspection logistics and tracking each team's progress.",
+        description: "Supports the Lead Robot Inspector by handling inspection logistics and tracking each team’s progress.",
       },
       {
         name: "Robot Inspector",
@@ -41,7 +41,7 @@ export const roleGroups: RoleGroup[] = [
       },
       {
         name: "Technical Director",
-        description: "In charge of A/V production, the livestream, and the venue's technical systems.",
+        description: "In charge of A/V production, the livestream, and the venue’s technical systems.",
       },
       {
         name: "Judge Advisor",
@@ -75,7 +75,7 @@ export const roleGroups: RoleGroup[] = [
   },
   {
     title: "General roles",
-    intro: "Not sure which fits? Choose “Assign me as needed” on the form and we'll find you a spot.",
+    intro: "Not sure which fits? Choose “Assign me as needed” on the form and we’ll find you a spot.",
     roles: [
       {
         name: "Penalty Referee",
@@ -91,7 +91,7 @@ export const roleGroups: RoleGroup[] = [
       },
       {
         name: "Emcee",
-        description: "Hosts the event on the mic, introduces teams, and keeps the crowd's energy up.",
+        description: "Hosts the event on the mic, introduces teams, and keeps the crowd’s energy up.",
       },
       {
         name: "Game Announcer",
@@ -107,10 +107,10 @@ export const roleGroups: RoleGroup[] = [
       },
       {
         name: "Queuer",
-        description: "Brings teams from the pits to the field so they're ready as soon as the previous match ends.",
+        description: "Brings teams from the pits to the field so they’re ready as soon as the previous match ends.",
       },
       {
-        name: "Event Photographer / Videographer",
+        name: "Event Photographer\u00a0/ Videographer", // no-break space: the slash never starts a line
         description: "Takes photos and video of matches, teams, and the venue for documenting and promoting the event.",
       },
       {

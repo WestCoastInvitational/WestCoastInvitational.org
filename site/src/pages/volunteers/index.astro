@@ -3,16 +3,34 @@ import { Image } from "astro:assets";
 import SubPage from "../../layouts/SubPage.astro";
 import Cards from "../../components/Cards.astro";
 import Arrow from "../../components/Arrow.astro";
+import { schedule } from "../../data/schedule";
 import { url } from "../../lib/url";
+import { leavesSite } from "../../lib/offsite";
 import photo from "../../assets/img/emcee-mic.jpg";
+
+const form = "/volunteer";
+const arrive = schedule.find((s) => s.label === "Volunteers arrive");
+if (!arrive) throw new Error('Schedule is missing "Volunteers arrive"');
 ---
 <SubPage>
-  <div class="actions">
-    <a class="btn btn--sun" href={url("/volunteer")}>Sign up to volunteer <Arrow /></a>
+  <!-- The photo is a portrait, so on wide screens it sits beside the answer instead of in a thin strip under the cards. -->
+  <div class="hub hub--side">
+    <section class="answer" aria-labelledby="answer-title">
+      <h2 id="answer-title" class="display display--sm answer__title">Volunteer signups are open</h2>
+      <div class="answer__body">
+        <dl class="answer__facts">
+          <div><dt>Arrive</dt><dd>{arrive.time} PT (tentative)</dd></div>
+          <div><dt>Parking</dt><dd>Free, in the Foss lot</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn btn--sun" href={url(form)}>Sign up to volunteer <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
+        </div>
+      </div>
+    </section>
+    <Cards />
+    <figure class="photo" style="--focus: 50% 30%">
+      <Image src={photo} alt="An emcee in safety glasses and a rainbow tutu talks into a microphone in the gym" widths={[800, 1200]} sizes="(max-width: 900px) 100vw, 40vw" />
+      <figcaption>WCI ’25</figcaption>
+    </figure>
   </div>
-  <Cards />
-  <figure class="photo">
-    <Image src={photo} alt="" widths={[800, 1600]} sizes="100vw" />
-    <figcaption>WCI '25</figcaption>
-  </figure>
 </SubPage>

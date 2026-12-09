@@ -2,21 +2,30 @@
 import SubPage from "../../layouts/SubPage.astro";
 import Soon from "../../components/Soon.astro";
 import { extras, type Extra } from "../../data/extras";
+import { event } from "../../data/event";
 
+// A page for every extra in data/extras.ts (Photos has its own file). Until an extra has details,
+// its page shows the same "announcing soon" blocks as Food Trucks & Pizza.
 export function getStaticPaths() {
   return extras.filter((extra) => !extra.ownPage).map((extra) => ({ params: { slug: extra.slug }, props: { extra } }));
 }
 
 const { extra } = Astro.props as { extra: Extra };
+const details = extra.details ?? [];
 ---
-<SubPage lede="Planned for '27.">
-  <section class="block">
-    <h2>Details</h2>
-    {extra.description ? <p>{extra.description}</p> : <p class="soon">Details and times announcing soon</p>}
-  </section>
-  {extra.items && (
+<SubPage lede={extra.description ?? `Planned for ${event.short}.`}>
+  {details.length > 0 && (
+    <div class="block">
+      {details.map((text) => <p>{text}</p>)}
+    </div>
+  )}
+  {extra.items ? (
     <div class="soonlist">
-      {extra.items.map((id) => <Soon id={id} />)}
+      {extra.items.map((id) => <Soon id={id} level={2} />)}
+    </div>
+  ) : details.length === 0 && (
+    <div class="soonlist soonlist--one">
+      <Soon label="Details and times" level={2} />
     </div>
   )}
 </SubPage>

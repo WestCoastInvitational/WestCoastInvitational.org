@@ -1,0 +1,8 @@
+---
+// The email address as link text, with a line break allowed right after the @. A narrow column
+// then wraps it as "westcoastinvitationalftc@ / gmail.com" instead of breaking it mid-word.
+import { links } from "../data/links";
+
+const [user, domain] = links.email.split("@");
+---
+{user}@<wbr />{domain}

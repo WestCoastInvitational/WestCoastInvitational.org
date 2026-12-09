@@ -1,4 +1,4 @@
-// Runs on every page: nav, dropdowns, search, Extras lineup, and section reveals.
+// Runs on every page: nav, dropdowns, search, sunset rings, Extras lineup, and the footer.
 import "./search";
 
 const nav = document.querySelector<HTMLElement>(".nav")!;
@@ -85,37 +85,12 @@ markLineStarts();
 document.fonts.ready.then(markLineStarts);
 addEventListener("resize", markLineStarts);
 
-// Section reveal: content is visible by default, only staged once JS runs
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (!still && "IntersectionObserver" in window) {
-  const targets = document.querySelectorAll(
-    ".about__intro, .gallery, .backers, .glance__title, .steps li, .ask > *, .cards li, .block, .photo, .lineup, .teamgrid li"
-  );
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.remove("is-pending");
-          io.unobserve(e.target);
-        }
-      }
-    },
-    { rootMargin: "0px 0px -8% 0px" }
-  );
-  targets.forEach((t) => {
-    if (t.getBoundingClientRect().top > innerHeight) {
-      t.classList.add("reveal", "is-pending");
-      io.observe(t);
-    }
-  });
-}
-
-// Footer: dropdowns on phones (closed to start), always open on wider screens
+// Footer: dropdowns on phones (closed to start, except data-phone-open ones), always open on wider screens
 const phone = matchMedia("(max-width: 640px)");
 const footCols = document.querySelectorAll<HTMLDetailsElement>(".foot__col");
 function syncFooter() {
   footCols.forEach((col) => {
-    col.open = !phone.matches;
+    col.open = !phone.matches || col.hasAttribute("data-phone-open");
     col.querySelector("summary")!.tabIndex = phone.matches ? 0 : -1;
   });
 }

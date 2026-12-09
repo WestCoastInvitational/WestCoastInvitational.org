@@ -1,11 +1,12 @@
 ---
 interface Props {
-  dir?: "right" | "out";
+  dir?: "right" | "left" | "out";
   size?: number;
 }
 const { dir = "right", size = 20 } = Astro.props;
-const d = dir === "right" ? "M5 12h14M13 6l6 6-6 6" : "M7 17 17 7M9 7h8v8";
+const paths = { right: "M5 12h14M13 6l6 6-6 6", left: "M19 12H5M11 6l-6 6 6 6", out: "M7 17 17 7M9 7h8v8" };
+const d = paths[dir];
 ---
-<svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+<svg class={`arrow arrow--${dir}`} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
   <path d={d} fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

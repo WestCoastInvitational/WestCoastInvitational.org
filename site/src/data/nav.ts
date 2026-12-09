@@ -1,12 +1,23 @@
 import { event } from "./event";
-import { extras } from "./extras";
+import { extras, isReady, extraPath } from "./extras";
+import { soon, isPending, type SoonId } from "./soon";
 
 export interface NavPage {
   title: string;
   path: string;
   /** Shown under the title on cards and the page header. Leave out if it would only repeat the title. */
   blurb?: string;
+  /**
+   * For a page that only says "announcing soon": the soon.ts items it's waiting on. Hub cards and the
+   * side menu show it as not ready, and it sorts to the bottom of its section, until one of them gets text
+   * or a link. An empty list means it's waiting on nothing in soon.ts (an extra with no details yet).
+   * Delete this once the page has anything else on it.
+   */
+  waitingOn?: SoonId[];
 }
+
+/** True while a page has nothing on it yet but "announcing soon". */
+export const isSoon = (page: NavPage) => Boolean(page.waitingOn?.every((id) => isPending(soon[id])));
 
 export type Tone = "dusk" | "dusk-2" | "ocean" | "sky" | "paper" | "white";
 
@@ -30,7 +41,7 @@ export const sections: NavSection[] = [
       { title: "Competition Format", path: "/event/format", blurb: "Matches, alliances, and playoffs." },
       { title: "Awards", path: "/event/awards", blurb: "Alliance trophies and the WCI Board Award." },
       { title: "Venue", path: "/event/venue", blurb: "Address, parking, load-in, and maps." },
-      { title: "Food Trucks & Pizza", path: "/event/food", blurb: "Food on site and pizza pre-orders." },
+      { title: "Food Trucks & Pizza", path: "/event/food", blurb: "Food on site and pizza pre-orders.", waitingOn: ["foodTrucks", "pizza"] },
       { title: "Health & Safety", path: "/event/health-safety", blurb: "Emergency numbers and the nearest care." },
     ],
   },
@@ -42,11 +53,11 @@ export const sections: NavSection[] = [
     blurb: `For teams competing at ${event.short}.`,
     tone: "paper",
     pages: [
-      { title: "Sign Up", path: "/teams/signup", blurb: "Team fee, payment, and deadlines." },
+      { title: "Team Signup", path: "/teams/signup", blurb: "Team fee, payment, and deadlines." },
       { title: "Quick Links", path: "/teams/quick-links", blurb: "Livestream, schedules, venue map, and the manual." },
-      { title: "Team Packet", path: "/teams/packet" },
-      { title: "Pit Information", path: "/teams/pits", blurb: "What to bring, what to leave, and pit size." },
-      { title: "Meet the Teams", path: "/teams/list", blurb: "Last year's teams, plus this year's as they sign up." },
+      { title: "Team Packet", path: "/teams/packet", waitingOn: ["teamPacket"] },
+      { title: "Pit Information", path: "/teams/pits", blurb: "What to bring, what to leave, and pit size.", waitingOn: ["pitBring", "pitLeave", "pitSize"] },
+      { title: "Meet the Teams", path: "/teams/list", blurb: "Last year’s teams, plus this year’s as they sign up." },
     ],
   },
   {
@@ -57,8 +68,8 @@ export const sections: NavSection[] = [
     blurb: `Help run ${event.short} as a referee, queuer, inspector, emcee, or on setup crew.`,
     tone: "dusk",
     pages: [
-      { title: "Sign Up", path: "/volunteers/signup" },
-      { title: "Volunteer Packet", path: "/volunteers/packet" },
+      { title: "Volunteer Signup", path: "/volunteers/signup" },
+      { title: "Volunteer Packet", path: "/volunteers/packet", waitingOn: ["volunteerPacket"] },
       { title: "Parking & Check-In", path: "/volunteers/parking-check-in", blurb: "Free parking in the Foss lot." },
       { title: "Volunteer Schedule", path: "/volunteers/schedule", blurb: "Arrival and teardown times." },
       { title: "Role Descriptions", path: "/volunteers/roles", blurb: "Key roles (18+) and general roles." },
@@ -69,7 +80,7 @@ export const sections: NavSection[] = [
     menu: "Sponsors",
     title: "Sponsors",
     path: "/sponsors",
-    blurb: "The partners behind WCI '27.",
+    blurb: `Who’s backing ${event.short}.`,
     tone: "white",
     pages: [{ title: "Become a Sponsor", path: "/sponsors/become", blurb: "Put your name in front of every team." }],
   },
@@ -78,13 +89,13 @@ export const sections: NavSection[] = [
     menu: "Travel",
     title: "Travel",
     path: "/travel",
-    blurb: "Getting to Tacoma and making a trip of it.",
+    blurb: "How to get to Tacoma, where to stay, and where to eat.",
     tone: "sky",
     pages: [
-      { title: "Getting Here", path: "/travel/getting-here", blurb: "Airports, trains, ferries, and transit." },
+      { title: "Getting Here", path: "/travel/getting-here", blurb: "Airports, trains, and transit." },
       { title: "Hotels", path: "/travel/hotels", blurb: "Where to stay." },
       { title: "Nearby Restaurants", path: "/travel/restaurants", blurb: "Where to eat." },
-      { title: "Attractions", path: "/travel/attractions", blurb: "What to see and tours." },
+      { title: "Attractions", path: "/travel/attractions", blurb: "What to see and tours.", waitingOn: ["attractions", "tours"] },
       { title: "International Teams", path: "/travel/international", blurb: "Visas and invitation letters." },
     ],
   },
@@ -93,12 +104,15 @@ export const sections: NavSection[] = [
     menu: "Extras",
     title: "Extras",
     path: "/extras",
-    blurb: "More than matches.",
+    blurb: "Workshops, a team social, theme days, and photos from past WCIs.",
     tone: "ocean",
+    // Every extra has a page. One with no details yet waits on its soon.ts items, or on nothing listed
+    // (an empty waitingOn) when its only missing piece is the details in extras.ts.
     pages: extras.map((e) => ({
       title: e.title,
-      path: `/extras/${e.slug}`,
-      blurb: e.description ?? "Details announcing soon.",
+      path: extraPath(e),
+      blurb: e.description,
+      waitingOn: isReady(e) ? undefined : (e.items ?? []),
     })),
   },
   {
@@ -111,6 +125,12 @@ export const sections: NavSection[] = [
     pages: [],
   },
 ];
+
+// Pages that only say "announcing soon" go to the bottom of their section, in every menu, hub and pager.
+// Each keeps its place among the others, and moves back up on its own once it has something on it.
+for (const section of sections) {
+  section.pages = [...section.pages.filter((p) => !isSoon(p)), ...section.pages.filter(isSoon)];
+}
 
 export interface PageMatch {
   section: NavSection;

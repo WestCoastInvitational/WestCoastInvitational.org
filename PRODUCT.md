@@ -29,7 +29,7 @@ An offseason invitational run by the community, styled after the big internation
 
 - 2027 event: **July 10–11, 2027**, Foss High School, 2112 S Tyler St, Tacoma, WA 98405.
 - Season: 2026–27 FTC game **BIOBUZZ**. Standard season format: qualification matches, alliance selection, double-elimination playoffs, awards. One competition field plus a practice field.
-- Rolling applications through a Google Form. Accepted teams pay $50 by email invoice through a secure processor; extra robots are $35 each, if space allows. WCI never asks for card details over Discord, email, or phone.
+- Rolling applications through a Google Form. Accepted teams pay $75 by email invoice through a secure processor; extra robots are $35 each, if space allows. WCI never asks for card details over Discord, email, or phone.
 - All matches are livestreamed on the WCI YouTube channel.
 - Existing redirect routes are linked externally and must keep working: `/apply`, `/volunteer`, `/board`, `/discord`, `/stream` (driven by `public/constants.js`).
 

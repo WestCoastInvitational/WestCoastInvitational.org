@@ -18,8 +18,61 @@ function decode(s) {
   });
 }
 
-const toText = (html) => decode(html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+// Marks left where blocks end, so the text reads as sentences instead of running labels into their text.
+const LABEL = "\u0001"; // after a term in a list of terms (<dt>): becomes ": "
+const BLOCK = "\u0002"; // after a paragraph, heading, list item, or card title: becomes ". "
+
+const toText = (html) =>
+  decode(html.replace(/<wbr\s*\/?>/gi, "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .replace(/ ?[\u0001\u0002][\s\u0001\u0002]*/g, (run, at, text) => {
+      const before = text[at - 1];
+      if (!before || at + run.length >= text.length) return ""; // nothing to join at either end
+      if (/[.!?:;…]/.test(before)) return " "; // already punctuated
+      return run.includes(BLOCK) ? ". " : ": ";
+    })
+    .replace(/ ([,.;:!?])(?=\s|$)/g, "$1") // a tag just before punctuation left a space: "on YouTube , with"
+    .trim();
 const all = (html, re) => [...html.matchAll(re)].map((m) => toText(m[1])).filter(Boolean);
+
+/** Prepares page HTML for the snippet text: drops "announcing soon" labels and marks where blocks end. */
+function markBlocks(html) {
+  return html
+    .replace(/<(\w+)\b[^>]*\bclass="(?:[^"]*\s)?soon(?:\s[^"]*)?"[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<\/dt>/gi, `${LABEL}</dt>`)
+    .replace(/<\/a>(?=\s*<a\b)/gi, `${BLOCK}</a>`) // links side by side, like a row of actions
+    .replace(/<(\w+)\b([^>]*\bclass="[^"]*__title\b[^"]*"[^>]*)>([\s\S]*?)<\/\1>/gi, `<$1$2>$3${BLOCK}</$1>`)
+    .replace(/<\/(p|li|dd|h[1-6]|address|td|th|figcaption|blockquote|summary|div|section|header)>/gi, `${BLOCK}</$1>`);
+}
+
+const VOID = new Set(["area", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
+
+/**
+ * Removes every element whose opening tag matches `attr`, children included. Walks the tags so nested
+ * elements of the same name (a countdown is divs inside a div) are removed whole, which a lazy regex can't do.
+ */
+function dropElements(html, attr) {
+  const open = new RegExp(`<(\\w+)\\b[^>]*${attr.source}[^>]*>`, "i");
+  let out = html;
+  for (let m = out.match(open); m; m = out.match(open)) {
+    const name = m[1].toLowerCase();
+    const tags = new RegExp(`<(/?)${name}\\b[^>]*?(/?)>`, "gi");
+    tags.lastIndex = m.index + m[0].length;
+    let depth = VOID.has(name) || m[0].endsWith("/>") ? 0 : 1;
+    // With no closing tag (void, self-closing, or broken markup) only the opening tag goes, never the rest of the page.
+    let end = m.index + m[0].length;
+    for (let t = depth ? tags.exec(out) : null; t; t = tags.exec(out)) {
+      if (t[2]) continue; // self-closing
+      depth += t[1] ? -1 : 1;
+      if (depth === 0) {
+        end = tags.lastIndex;
+        break;
+      }
+    }
+    out = `${out.slice(0, m.index)} ${out.slice(end)}`;
+  }
+  return out;
+}
 
 /** Turns one page's HTML into a search entry, or null for pages that shouldn't be found. */
 function extract(html, sitePath) {
@@ -28,6 +81,9 @@ function extract(html, sitePath) {
   if (!main) return null;
 
   main = main.replace(/<(script|style|svg|template|noscript)\b[\s\S]*?<\/\1>/gi, " ");
+  // Decoration (the marquee, separators) and the live countdown aren't page text anyone searches for.
+  main = dropElements(main, /\baria-hidden="true"/);
+  main = dropElements(main, /\brole="timer"/);
   const crumbs = all(main.match(/<nav\b[^>]*class="crumbs"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] ?? "", /<li\b[^>]*>([\s\S]*?)<\/li>/gi);
   // Breadcrumbs, side menus and prev/next links name other pages; leave them out so results stay on topic.
   main = main.replace(/<(nav|aside)\b[\s\S]*?<\/\1>/gi, " ");
@@ -42,7 +98,7 @@ function extract(html, sitePath) {
     section: crumbs.length > 2 ? crumbs[1] : "",
     description,
     headings: all(main, /<h[2-4]\b[^>]*>([\s\S]*?)<\/h[2-4]>/gi),
-    text: toText(main.replace(/<h1\b[\s\S]*?<\/h1>/gi, " ")),
+    text: toText(markBlocks(main.replace(/<h1\b[\s\S]*?<\/h1>/gi, " "))),
   };
 }
 

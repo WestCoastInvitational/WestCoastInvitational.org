@@ -1,12 +1,15 @@
 // Season facts. Rolling over to next year starts here.
 export const event = {
   name: "West Coast Invitational",
-  short: "WCI '27",
+  // Curly apostrophe like the logo, and a no-break space so "WCI ’27" never splits across lines.
+  short: "WCI ’27",
   dates: "July 10–11, 2027",
   startDate: "2027-07-10",
   doorsOpen: "2027-07-10T08:30:00-07:00",
   season: "BIOBUZZ",
-  copyright: "Copyright © 2026 West Coast Invitational. Made with ❤ by the WCI team.",
+  // In US dollars. Extra robots only if there's space.
+  fees: { team: "$75", extraRobot: "$35" },
+  copyright: "Copyright © 2026 West Coast Invitational. Run by the WCI team.",
   venue: {
     name: "Foss High School",
     street: "2112 S Tyler St",

@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { schedule } from "../src/data/schedule";
-import { sections } from "../src/data/nav";
+import { sections, isSoon } from "../src/data/nav";
+import { extras, isReady, extraPath } from "../src/data/extras";
+import { soonText } from "../src/data/soon";
 
 // Content checks don't depend on screen size.
 test.skip(({ isMobile }) => isMobile);
@@ -46,9 +48,52 @@ for (const section of sections.filter((s) => s.pages.length > 1 && s.id !== "ext
       // A page with no blurb gets no caption element at all, not an empty one.
       if (entry.blurb) await expect(card.locator(".cards__blurb")).toHaveText(entry.blurb);
       else await expect(card.locator(".cards__blurb")).toHaveCount(0);
+      // Pages that only say "announcing soon" say so on their card too.
+      if (isSoon(entry)) await expect(card.locator(".soon")).toHaveText(soonText());
+      else await expect(card.locator(".soon")).toHaveCount(0);
     }
   });
 }
+
+test("extras lineup lists every extra and links each to its page", async ({ page }) => {
+  await page.goto("/extras/");
+  await expect(page.locator(".lineup li")).toHaveCount(extras.length);
+  const hrefs = await page.locator(".lineup a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+  expect(hrefs.sort()).toEqual(extras.map((extra) => `${extraPath(extra)}/`).sort());
+});
+
+test("extras with no details yet say announcing soon on their page", async ({ page }) => {
+  const waiting = extras.filter((extra) => !isReady(extra) && !extra.ownPage);
+  expect(waiting.length, "this test needs at least one extra without details").toBeGreaterThan(0);
+  for (const extra of waiting) {
+    await page.goto(`${extraPath(extra)}/`);
+    await expect(page.locator("h1")).toHaveText(extra.title);
+    await expect(page.locator(".soonitem .soon").first()).toHaveText(soonText());
+  }
+});
+
+test("announcing-soon pages sit at the bottom of every menu", () => {
+  for (const section of sections) {
+    const firstSoon = section.pages.findIndex(isSoon);
+    if (firstSoon === -1) continue;
+    const readyAfter = section.pages.slice(firstSoon).filter((p) => !isSoon(p)).map((p) => p.title);
+    expect(readyAfter, `${section.menu}: ready pages listed below an announcing-soon page`).toEqual([]);
+  }
+});
+
+test("the nav dropdowns list announcing-soon pages last, muted", async ({ page }) => {
+  await page.goto("/");
+  for (const [n, section] of sections.entries()) {
+    const links = page.locator(".nav__item").nth(n).locator(".nav__drop > li > a");
+    await expect(links).toHaveCount(section.pages.length);
+    for (const [i, entry] of section.pages.entries()) {
+      const link = links.nth(i);
+      await expect(link).toHaveAttribute("href", `${entry.path}/`);
+      if (isSoon(entry)) await expect(link).toHaveClass(/\bis-soon\b/);
+      else await expect(link).not.toHaveClass(/\bis-soon\b/);
+    }
+  }
+});
 
 test("menu has no links to removed pages", async ({ page }) => {
   await page.goto("/teams/");

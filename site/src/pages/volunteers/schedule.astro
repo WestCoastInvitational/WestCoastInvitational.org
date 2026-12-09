@@ -1,15 +1,18 @@
 ---
 import SubPage from "../../layouts/SubPage.astro";
 import Soon from "../../components/Soon.astro";
+import { scheduleItem } from "../../data/schedule";
 import { url } from "../../lib/url";
+
+// From the event schedule, shown the same way, so the two pages can't disagree.
+const times = ["Volunteers arrive", "Teardown"].map(scheduleItem);
 ---
-<SubPage lede="Tentative. Times are estimates and may change.">
+<SubPage lede="Tentative. All times are Pacific Time (PT) and may change.">
   <section class="block">
     <h2>Volunteer times</h2>
-    <dl class="dlist">
-      <div><dt>7:30–8:00 AM</dt><dd>Volunteers arrive</dd></div>
-      <div><dt>6:30–7:30 PM</dt><dd>Teardown</dd></div>
-    </dl>
+    <ol class="timeline">
+      {times.map((item) => <li><time>{item.time}</time><span>{item.label}</span></li>)}
+    </ol>
     <div class="actions"><a class="link" href={url("/event/schedule")}>See the full event schedule</a></div>
   </section>
   <div class="soonlist soonlist--one">

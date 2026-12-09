@@ -1,23 +1,41 @@
 ---
-import { soon, type SoonId, type SoonItem } from "../data/soon";
+// The one way the site shows something that isn't ready yet. The wording comes from data/soon.ts.
+//   <Soon id="pitSize" />                  an item from soon.ts: its label as a heading, then its text, its link, or "Announcing soon"
+//   <Soon id="teamPacket" note="..." />    plus a line on what it will cover, until it's filled in
+//   <Soon id="pitSize" level={2} />        on a page with no other h2, so the headings don't jump from h1 to h3
+//   <Soon label="Details and times" />     a one-off item not in soon.ts: the label as a heading, then "Announcing soon"
+//   <Soon />                               just the words, inline: "Announcing soon"
+//   <Soon subject="Details and times" />   "Details and times announcing soon"
+import { soon, soonText, isPending, type SoonId, type SoonItem } from "../data/soon";
 import { url } from "../lib/url";
 
 interface Props {
-  id: SoonId;
+  id?: SoonId;
   /** What this will cover, shown until the real info is added. */
   note?: string;
+  /** Heading level for the item's label. */
+  level?: 2 | 3;
+  /** Without an id: what's announcing soon. */
+  subject?: string;
+  /** Without an id: a heading for a one-off item, shown like a soon.ts item with nothing filled in. */
+  label?: string;
 }
-const { id, note } = Astro.props;
-const item: SoonItem = soon[id];
+const { id, note, level = 3, subject, label } = Astro.props;
+const item: SoonItem | undefined = id ? soon[id] : label ? { label } : undefined;
+const Heading = level === 2 ? "h2" : "h3";
 ---
-<div class="soonitem">
-  <h3>{item.label}</h3>
-  {item.text && <p>{item.text}</p>}
-  {item.url && <a class="link" href={url(item.url)}>Open</a>}
-  {!item.text && !item.url && (
-    <>
-      {note && <p>{note}</p>}
-      <p class="soon">Announcing soon</p>
-    </>
-  )}
-</div>
+{item ? (
+  <div class="soonitem">
+    <Heading>{item.label}</Heading>
+    {item.text && <p>{item.text}</p>}
+    {item.url && <a class="link" href={url(item.url)}>Open</a>}
+    {isPending(item) && (
+      <>
+        {note && <p>{note}</p>}
+        <p class="soon">{soonText()}</p>
+      </>
+    )}
+  </div>
+) : (
+  <span class="soon">{soonText(subject)}</span>
+)}
