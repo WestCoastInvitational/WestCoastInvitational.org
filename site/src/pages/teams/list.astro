@@ -4,6 +4,7 @@ import { teams2026, teams2027, type Team } from "../../data/teams";
 import { event } from "../../data/event";
 import { links } from "../../data/links";
 import { url } from "../../lib/url";
+import { offsite } from "../../lib/offsite";
 
 const logoFor = (team: Team) => url(`/logos/${team.logo ?? "default.png"}`);
 // This year's section always shows. Until teams are added it says they're coming.
@@ -36,7 +37,7 @@ const groups = [
   ))}
   <section class="block">
     <h2>Is your logo missing?</h2>
-    <p>If your team shows the default FIRST logo, send us yours by <a class="link" href={`mailto:${links.email}`}>email</a> or <a class="link" href={url("/discord")}>Discord</a> and we’ll update it.</p>
-    <p class="block__soft">You can also find the 2026 list on <a class="link" href={links.teams2026}>FTC Events</a>.</p>
+    <p>If your team shows the default FIRST logo, send us yours by <a class="link" href={`mailto:${links.email}`}>email</a> or <a class="link" href={url("/discord")} {...offsite("/discord")}>Discord</a> and we’ll update it.</p>
+    <p class="block__soft">You can also find the 2026 list on <a class="link" href={links.teams2026} {...offsite(links.teams2026)}>FTC Events</a>.</p>
   </section>
 </SubPage>

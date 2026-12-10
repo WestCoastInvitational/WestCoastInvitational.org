@@ -4,7 +4,7 @@ import Arrow from "../../components/Arrow.astro";
 import { event } from "../../data/event";
 import { schedule } from "../../data/schedule";
 import { url } from "../../lib/url";
-import { leavesSite } from "../../lib/offsite";
+import { leavesSite, offsite } from "../../lib/offsite";
 
 const form = "/volunteer";
 const arrive = schedule.find((s) => s.label === "Volunteers arrive");
@@ -15,7 +15,7 @@ if (!arrive) throw new Error('Schedule is missing "Volunteers arrive"');
     <h2>Volunteer signup form</h2>
     <p>Fill out the volunteer signup form to help run {event.short}. Our volunteer coordinator will be in touch with your role and next steps.</p>
     <div class="actions">
-      <a class="btn btn--sun" href={url(form)}>Open the volunteer signup form <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
+      <a class="btn btn--sun" href={url(form)} {...offsite(form)}>Open the volunteer signup form <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
     </div>
   </section>
   <section class="block">

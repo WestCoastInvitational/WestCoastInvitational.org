@@ -5,6 +5,7 @@ import Arrow from "../../components/Arrow.astro";
 import { event } from "../../data/event";
 import { schedule } from "../../data/schedule";
 import { url } from "../../lib/url";
+import { offsite } from "../../lib/offsite";
 
 const { venue } = event;
 
@@ -20,7 +21,7 @@ const arrival = ["Venue opens", "Team check-in", "Robot inspection"].map((label)
     <h2>Address</h2>
     <address class="bigaddress">{venue.street}<br />{venue.cityLine}</address>
     <div class="actions">
-      <a class="btn btn--sun" href={venue.mapUrl}>Open in Maps <Arrow dir="out" /></a>
+      <a class="btn btn--sun" href={venue.mapUrl} {...offsite(venue.mapUrl)}>Open in Maps <Arrow dir="out" /></a>
       <a class="link" href={url("/travel")}>Travel, hotels &amp; visas</a>
     </div>
   </section>

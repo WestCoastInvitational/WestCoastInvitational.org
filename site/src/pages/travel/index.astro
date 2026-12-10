@@ -4,6 +4,7 @@ import Cards from "../../components/Cards.astro";
 import Arrow from "../../components/Arrow.astro";
 import { event } from "../../data/event";
 import { gettingHere } from "../../data/travel";
+import { offsite } from "../../lib/offsite";
 
 const { venue } = event;
 // The first sentence of each Getting Here option; the full text and links are on that page.
@@ -16,7 +17,7 @@ const firstSentence = (text: string) => text.split(/(?<=\.)\s+/)[0];
       <h2 id="answer-title" class="display display--sm answer__title">{venue.name}</h2>
       <address class="answer__address">{venue.street}<br />{venue.cityLine}</address>
       <div class="actions">
-        <a class="btn btn--dusk" href={venue.mapUrl}>Open in Maps <Arrow dir="out" /></a>
+        <a class="btn btn--dusk" href={venue.mapUrl} {...offsite(venue.mapUrl)}>Open in Maps <Arrow dir="out" /></a>
       </div>
     </div>
     <dl class="answer__facts answer__facts--text">

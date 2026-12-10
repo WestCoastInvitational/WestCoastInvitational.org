@@ -6,6 +6,7 @@ import { presentingSponsors, eventSponsors, type Sponsor } from "../../data/spon
 import { links } from "../../data/links";
 import { event } from "../../data/event";
 import { url } from "../../lib/url";
+import { offsite } from "../../lib/offsite";
 
 const tiers: { id: string; title: string; list: Sponsor[] }[] = [
   { id: "presenting", title: "Presenting sponsor", list: presentingSponsors },
@@ -21,7 +22,7 @@ const mail = `mailto:${links.email}?subject=Sponsoring%20WCI%20'27`;
         <ul>
           {tier.list.map((s) => {
             const mark = s.logo ? <img src={url(s.logo)} alt={s.name} /> : s.name;
-            return <li>{s.url ? <a href={s.url} target="_blank" rel="noopener">{mark}</a> : mark}</li>;
+            return <li>{s.url ? <a href={s.url} {...offsite(s.url)}>{mark}</a> : mark}</li>;
           })}
         </ul>
       ) : (

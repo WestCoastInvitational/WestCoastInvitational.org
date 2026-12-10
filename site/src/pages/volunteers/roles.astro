@@ -3,7 +3,7 @@ import SubPage from "../../layouts/SubPage.astro";
 import Arrow from "../../components/Arrow.astro";
 import { roleGroups } from "../../data/roles";
 import { url } from "../../lib/url";
-import { leavesSite } from "../../lib/offsite";
+import { leavesSite, offsite } from "../../lib/offsite";
 
 const form = "/volunteer";
 ---
@@ -23,6 +23,6 @@ const form = "/volunteer";
     </section>
   ))}
   <div class="actions">
-    <a class="btn btn--sun" href={url(form)}>Sign up to volunteer <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
+    <a class="btn btn--sun" href={url(form)} {...offsite(form)}>Sign up to volunteer <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
   </div>
 </SubPage>

@@ -11,6 +11,7 @@ export const contentPages = [
 ].map(slash);
 
 export const redirectPages = redirects.map((r) => ({ path: slash(`/${r.from}`), to: r.to }));
+const offsiteRedirects = redirects.filter((r) => /^https?:\/\//i.test(r.to)).map((r) => slash(`/${r.from}`));
 
 /** Pages that were removed on purpose. They must stay gone. */
 export const removedPages = ["/teams/parking-load-in/", "/teams/venue-maps/"];
@@ -52,7 +53,7 @@ export async function loadFully(page: Page) {
 
 /** Problems that can be read straight off the rendered page. Runs in the browser. */
 export function findPageProblems(page: Page) {
-  return page.evaluate(() => {
+  return page.evaluate((offsitePaths: string[]) => {
     const problems: string[] = [];
     const describe = (el: Element) =>
       el.tagName.toLowerCase() + (el.id ? `#${el.id}` : "") + [...el.classList].map((c) => `.${c}`).join("");
@@ -110,6 +111,22 @@ export function findPageProblems(page: Page) {
       if (id && !document.getElementById(id)) problems.push(`link to missing anchor: #${id}`);
     }
 
+    const offsiteSet = new Set(offsitePaths);
+    for (const a of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+      const raw = a.getAttribute("href")!;
+      const isHttp = a.protocol === "http:" || a.protocol === "https:";
+      const pathname = a.pathname.endsWith("/") ? a.pathname : `${a.pathname}/`;
+      const isExternal = isHttp && (a.origin !== location.origin || offsiteSet.has(pathname));
+      const target = a.getAttribute("target");
+      const rel = new Set((a.getAttribute("rel") ?? "").toLowerCase().split(/\s+/).filter(Boolean));
+      if (isExternal) {
+        if (target !== "_blank") problems.push(`external link opens in current tab: ${raw}`);
+        if (!rel.has("noopener") || !rel.has("noreferrer")) problems.push(`external link missing rel="noopener noreferrer": ${raw}`);
+      } else if (target === "_blank") {
+        problems.push(`internal link opens in new tab: ${raw}`);
+      }
+    }
+
     return [...new Set(problems)];
-  });
+  }, offsiteRedirects);
 }

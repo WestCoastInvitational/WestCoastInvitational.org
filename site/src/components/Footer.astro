@@ -7,6 +7,7 @@ import { links } from "../data/links";
 import { sections } from "../data/nav";
 import { quickItems } from "../data/quick";
 import { url, sitePath } from "../lib/url";
+import { offsite } from "../lib/offsite";
 
 const isHome = sitePath(Astro.url.pathname) === "/";
 // Each column is a dropdown on phones; site.ts keeps them open on wider screens.
@@ -33,7 +34,7 @@ const liveQuick = quickItems.filter((item) => item.href);
     <details class="foot__col" open data-phone-open>
       <summary><h2>Quick Links</h2><Fragment set:html={chevron} /></summary>
       <ul>
-        {liveQuick.map((item) => <li><a href={url(item.href!)}>{item.label}</a></li>)}
+        {liveQuick.map((item) => <li><a href={url(item.href!)} {...offsite(item.href!)}>{item.label}</a></li>)}
         <li><a href={url("/teams/quick-links")}>All quick links</a></li>
       </ul>
     </details>
@@ -49,11 +50,11 @@ const liveQuick = quickItems.filter((item) => item.href);
         <summary><h2>Get in touch</h2><Fragment set:html={chevron} /></summary>
         <ul>
           <li><a href={`mailto:${links.email}`}><Email /></a></li>
-          <li><a href={url("/discord")}>Discord</a></li>
-          <li><a href={links.instagram}>Instagram</a></li>
-          <li><a href={links.youtube}>YouTube</a></li>
+          <li><a href={url("/discord")} {...offsite("/discord")}>Discord</a></li>
+          <li><a href={links.instagram} {...offsite(links.instagram)}>Instagram</a></li>
+          <li><a href={links.youtube} {...offsite(links.youtube)}>YouTube</a></li>
           <li><a href={links.phoneUrl}>{links.phone}</a></li>
-          <li><a href={url("/board")}>Join the WCI Board</a></li>
+          <li><a href={url("/board")} {...offsite("/board")}>Join the WCI Board</a></li>
         </ul>
       </details>
     )}

@@ -4,14 +4,14 @@ import Arrow from "../../components/Arrow.astro";
 import Soon from "../../components/Soon.astro";
 import { quickItems } from "../../data/quick";
 import { url } from "../../lib/url";
-import { leavesSite } from "../../lib/offsite";
+import { leavesSite, offsite } from "../../lib/offsite";
 ---
 <SubPage lede="Everything you’ll want on your phone on event day.">
   <ul class="quick__list">
     {quickItems.map((item) => (
       <li>
         {item.href
-          ? <a href={url(item.href)}>{item.label} <Arrow dir={leavesSite(item.href) ? "out" : "right"} size={18} /></a>
+          ? <a href={url(item.href)} {...offsite(item.href)}>{item.label} <Arrow dir={leavesSite(item.href) ? "out" : "right"} size={18} /></a>
           : <span>{item.label} <Soon /></span>}
       </li>
     ))}

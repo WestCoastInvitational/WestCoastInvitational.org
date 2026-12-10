@@ -5,7 +5,7 @@ import Arrow from "../../components/Arrow.astro";
 import { event } from "../../data/event";
 import { links } from "../../data/links";
 import { url } from "../../lib/url";
-import { leavesSite } from "../../lib/offsite";
+import { leavesSite, offsite } from "../../lib/offsite";
 
 const form = "/signup";
 ---
@@ -15,7 +15,7 @@ const form = "/signup";
     <p>The signup form is a Google Form. After you sign up, we’ll email you registration details and how to pay.</p>
     <p>The form closes {event.signupCloses}. If there aren’t enough teams by then, we’ll reopen it for more signups.</p>
     <div class="actions">
-      <a class="btn btn--sun" href={url(form)}>Open the team signup form <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
+      <a class="btn btn--sun" href={url(form)} {...offsite(form)}>Open the team signup form <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
     </div>
   </section>
   <section class="block">

@@ -7,6 +7,7 @@ import { event } from "../data/event";
 import { links } from "../data/links";
 import Gallery from "../components/Gallery.astro";
 import { url } from "../lib/url";
+import { offsite } from "../lib/offsite";
 import Soon from "../components/Soon.astro";
 import { presentingSponsors, eventSponsors } from "../data/sponsors";
 import { scheduleItem } from "../data/schedule";
@@ -42,7 +43,7 @@ const marquee = [event.dates, event.venue.name, event.venue.city, `${event.seaso
       </div>
 
       <div class="hero__actions">
-        <a class="btn btn--sun" href={url("/signup")}>Sign up for {event.short} <Arrow dir="out" /></a>
+        <a class="btn btn--sun" href={url("/signup")} {...offsite("/signup")}>Sign up for {event.short} <Arrow dir="out" /></a>
         <a class="btn btn--ghost" href={url("/event")}>Event details</a>
       </div>
     </div>
@@ -74,7 +75,7 @@ const marquee = [event.dates, event.venue.name, event.venue.city, `${event.seaso
         <ul class="backers__list">
           {sponsors.map((s) => {
             const mark = s.logo ? <img src={url(s.logo)} alt={s.name} /> : <span>{s.name}</span>;
-            return <li>{s.url ? <a href={s.url} target="_blank" rel="noopener">{mark}</a> : mark}</li>;
+            return <li>{s.url ? <a href={s.url} {...offsite(s.url)}>{mark}</a> : mark}</li>;
           })}
         </ul>
       ) : (
@@ -90,7 +91,7 @@ const marquee = [event.dates, event.venue.name, event.venue.city, `${event.seaso
       <li>
         <h3>Sign up</h3>
         <p>Signups are open until {event.signupCloses}. Fill out the team signup form on Google Forms.</p>
-        <a class="link" href={url("/signup")}>Open the team signup form</a>
+        <a class="link" href={url("/signup")} {...offsite("/signup")}>Open the team signup form</a>
       </li>
       <li>
         <h3>Pay</h3>
@@ -113,9 +114,9 @@ const marquee = [event.dates, event.venue.name, event.venue.city, `${event.seaso
     </div>
     <ul class="ask__list">
       <li><a href={`mailto:${links.email}`} title={links.email}>Email <Arrow size={18} /></a></li>
-      <li><a href={url("/discord")}>Discord <Arrow dir="out" size={18} /></a></li>
-      <li><a href={links.instagram}>Instagram <Arrow dir="out" size={18} /></a></li>
-      <li><a href={links.youtube}>YouTube <Arrow dir="out" size={18} /></a></li>
+      <li><a href={url("/discord")} {...offsite("/discord")}>Discord <Arrow dir="out" size={18} /></a></li>
+      <li><a href={links.instagram} {...offsite(links.instagram)}>Instagram <Arrow dir="out" size={18} /></a></li>
+      <li><a href={links.youtube} {...offsite(links.youtube)}>YouTube <Arrow dir="out" size={18} /></a></li>
       <li><a href={links.phoneUrl}>{links.phone} <Arrow size={18} /></a></li>
     </ul>
   </section>

@@ -5,6 +5,7 @@ import Cards from "../../components/Cards.astro";
 import Arrow from "../../components/Arrow.astro";
 import { event } from "../../data/event";
 import { schedule } from "../../data/schedule";
+import { offsite } from "../../lib/offsite";
 import photo from "../../assets/img/field-wide.jpg";
 
 const { venue } = event;
@@ -26,7 +27,7 @@ const at = (label: string) => {
       </dl>
       <p class="answer__note">Times are Pacific Time (PT) and tentative.</p>
       <div class="actions">
-        <a class="btn btn--sun" href={venue.mapUrl}>Open in Maps <Arrow dir="out" /></a>
+        <a class="btn btn--sun" href={venue.mapUrl} {...offsite(venue.mapUrl)}>Open in Maps <Arrow dir="out" /></a>
       </div>
     </div>
   </section>

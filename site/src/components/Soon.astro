@@ -8,6 +8,7 @@
 //   <Soon subject="Details and times" />   "Details and times announcing soon"
 import { soon, soonText, isPending, type SoonId, type SoonItem } from "../data/soon";
 import { url } from "../lib/url";
+import { offsite } from "../lib/offsite";
 
 interface Props {
   id?: SoonId;
@@ -28,7 +29,7 @@ const Heading = level === 2 ? "h2" : "h3";
   <div class="soonitem">
     <Heading>{item.label}</Heading>
     {item.text && <p>{item.text}</p>}
-    {item.url && <a class="link" href={url(item.url)}>Open</a>}
+    {item.url && <a class="link" href={url(item.url)} {...offsite(item.url)}>Open</a>}
     {isPending(item) && (
       <>
         {note && <p>{note}</p>}

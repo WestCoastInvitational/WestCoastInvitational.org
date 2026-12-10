@@ -4,6 +4,7 @@ import Soon from "../../components/Soon.astro";
 import { schedule } from "../../data/schedule";
 import { links } from "../../data/links";
 import { url } from "../../lib/url";
+import { offsite } from "../../lib/offsite";
 
 // Times come from the schedule so the two pages can't disagree.
 // Schedule times look like "8:30 AM", "9:30–10:30 AM", or "11:30 AM–12:00 PM".
@@ -50,7 +51,7 @@ function when(label: string): string {
       </div>
       <div>
         <dt>Fields and stream</dt>
-        <dd>One competition field plus a practice field. Every match streams live on <a class="link" href={links.youtube}>YouTube</a>, with replays after.</dd>
+        <dd>One competition field plus a practice field. Every match streams live on <a class="link" href={links.youtube} {...offsite(links.youtube)}>YouTube</a>, with replays after.</dd>
       </div>
     </dl>
     <div class="actions"><a class="link" href={url("/event/schedule")}>See the full schedule</a></div>

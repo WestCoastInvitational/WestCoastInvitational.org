@@ -5,7 +5,7 @@ import Cards from "../../components/Cards.astro";
 import Arrow from "../../components/Arrow.astro";
 import { event } from "../../data/event";
 import { url } from "../../lib/url";
-import { leavesSite } from "../../lib/offsite";
+import { leavesSite, offsite } from "../../lib/offsite";
 import photo from "../../assets/img/pits-crowd.jpg";
 
 const form = "/signup";
@@ -21,7 +21,7 @@ const form = "/signup";
       </dl>
       <p class="answer__note">After you sign up, we’ll email you registration details and how to pay.</p>
       <div class="actions">
-        <a class="btn btn--sun" href={url(form)}>Open the team signup form <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
+        <a class="btn btn--sun" href={url(form)} {...offsite(form)}>Open the team signup form <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
         <a class="link" href={url("/teams/quick-links")}>Event-day quick links</a>
       </div>
     </div>

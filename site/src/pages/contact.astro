@@ -4,14 +4,15 @@ import Arrow from "../components/Arrow.astro";
 import Email from "../components/Email.astro";
 import { links } from "../data/links";
 import { url } from "../lib/url";
+import { offsite } from "../lib/offsite";
 ---
 <SubPage lede="Questions about signing up, volunteering, or sponsoring? Reach out any way you like.">
   <ul class="quick__list">
     <li><a href={`mailto:${links.email}`}><span><Email /></span> <Arrow size={18} /></a></li>
-    <li><a href={url("/discord")}>Discord <Arrow dir="out" size={18} /></a></li>
-    <li><a href={links.instagram}>Instagram <Arrow dir="out" size={18} /></a></li>
-    <li><a href={links.youtube}>YouTube <Arrow dir="out" size={18} /></a></li>
+    <li><a href={url("/discord")} {...offsite("/discord")}>Discord <Arrow dir="out" size={18} /></a></li>
+    <li><a href={links.instagram} {...offsite(links.instagram)}>Instagram <Arrow dir="out" size={18} /></a></li>
+    <li><a href={links.youtube} {...offsite(links.youtube)}>YouTube <Arrow dir="out" size={18} /></a></li>
     <li><a href={links.phoneUrl}>{links.phone} <Arrow size={18} /></a></li>
-    <li><a href={url("/board")}>Join the WCI Board <Arrow dir="out" size={18} /></a></li>
+    <li><a href={url("/board")} {...offsite("/board")}>Join the WCI Board <Arrow dir="out" size={18} /></a></li>
   </ul>
 </SubPage>
