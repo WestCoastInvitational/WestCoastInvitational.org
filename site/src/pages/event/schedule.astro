@@ -1,0 +1,20 @@
+---
+import { Image } from "astro:assets";
+import SubPage from "../../layouts/SubPage.astro";
+import Timeline from "../../components/Timeline.astro";
+import Soon from "../../components/Soon.astro";
+import photo from "../../assets/img/gym-wide.jpg";
+---
+<SubPage lede="All times are Pacific Time (PT). They are estimates and may change.">
+  <section class="block">
+    <h2>Tentative schedule</h2>
+    <Timeline />
+  </section>
+  <div class="soonlist soonlist--one">
+    <Soon id="days" note="WCI runs two days: Saturday, July 10, and Sunday, July 11, 2027." />
+  </div>
+  <figure class="photo">
+    <Image src={photo} alt="Wide view of the gym at WCI ’25: the field on blue tarp, scoring table, and spectators in the stands" widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 66vw" />
+    <figcaption>WCI ’25</figcaption>
+  </figure>
+</SubPage>

@@ -1,0 +1,125 @@
+---
+import "../styles/home.css";
+import Base from "../layouts/Base.astro";
+import Rings from "../components/Rings.astro";
+import Arrow from "../components/Arrow.astro";
+import { event } from "../data/event";
+import { links } from "../data/links";
+import Gallery from "../components/Gallery.astro";
+import { url } from "../lib/url";
+import { offsite } from "../lib/offsite";
+import Soon from "../components/Soon.astro";
+import { presentingSponsors, eventSponsors } from "../data/sponsors";
+import { scheduleItem } from "../data/schedule";
+
+const sponsors = [...presentingSponsors, ...eventSponsors];
+
+const daysLeft = Math.max(0, Math.floor((Date.parse(event.doorsOpen) - Date.now()) / 86400000));
+// "8:30–9:30 AM" with a no-break space, so AM PT never starts a line on its own
+const checkIn = scheduleItem("Team check-in").time.replace(" ", "\u00a0");
+const marquee = [event.dates, event.venue.name, event.venue.city, `${event.season} season`];
+---
+<Base title={`${event.name} ’27 · July 10–11, Tacoma`}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="sunset" aria-hidden="true"><Rings class="sunset__rings" /></div>
+
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title">
+        <span class="l1">West Coast</span>
+        <span class="l2">Invitational</span>
+        <span class="l3">’27</span>
+      </h1>
+      <p class="hero__when">
+        <time datetime={event.startDate}>{event.dates}</time><span class="sr-only">,</span>
+        <span class="hero__sep" aria-hidden="true">/</span>
+        <span>{event.venue.name}, {event.venue.city}</span>
+      </p>
+
+      <div class="countdown" role="timer" aria-label="Time until doors open">
+        <div><b data-cd="d">{daysLeft}</b><span>Days</span></div>
+        <div><b data-cd="h">00</b><span>Hrs</span></div>
+        <div><b data-cd="m">00</b><span>Min</span></div>
+        <div><b data-cd="s">00</b><span>Sec</span></div>
+      </div>
+
+      <div class="hero__actions">
+        <a class="btn btn--sun" href={url("/signup")} {...offsite("/signup")}>Sign up for {event.short} <Arrow dir="out" /></a>
+        <a class="btn btn--ghost" href={url("/event")}>Event details</a>
+      </div>
+    </div>
+
+    <!-- the sea doubles as the marquee, so it shows on first load -->
+    <div class="sea marquee" aria-label={`${event.dates}. ${event.venue.name}, Tacoma. ${event.season} season.`}>
+      <div class="marquee__track" aria-hidden="true">
+        {[...marquee, ...marquee].map((text) => (<><span>{text}</span><i></i></>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <div class="about__intro">
+      <h2 id="about-title" class="display">Washington’s oldest FTC offseason competition.</h2>
+      <div class="about__side">
+        <p class="lede">West Coast Invitational is an annual offseason FIRST Tech Challenge competition. Bring this season’s robot and show what it can do, at an event that’s fun and still competitive.</p>
+      </div>
+    </div>
+
+    <Gallery />
+
+    <div class="backers" aria-labelledby="backers-title">
+      <div class="backers__head">
+        <h2 id="backers-title">Our sponsors</h2>
+        <a class="btn btn--sun" href={url("/sponsors/become")}>Become a sponsor <Arrow /></a>
+      </div>
+      {sponsors.length ? (
+        <ul class="backers__list">
+          {sponsors.map((s) => {
+            const mark = s.logo ? <img src={url(s.logo)} alt={s.name} /> : <span>{s.name}</span>;
+            return <li>{s.url ? <a href={s.url} {...offsite(s.url)}>{mark}</a> : mark}</li>;
+          })}
+        </ul>
+      ) : (
+        <p><Soon /></p>
+      )}
+    </div>
+  </section>
+
+  <section class="glance" aria-labelledby="glance-title">
+    <h2 id="glance-title" class="display glance__title">At a glance</h2>
+
+    <ol class="steps">
+      <li>
+        <h3>Sign up</h3>
+        <p>Signups are open until {event.signupCloses}. Fill out the team signup form on Google Forms.</p>
+        <a class="link" href={url("/signup")} {...offsite("/signup")}>Open the team signup form</a>
+      </li>
+      <li>
+        <h3>Pay</h3>
+        <p>{event.fees.team}&nbsp;USD per team. Extra robots are {event.fees.extraRobot}&nbsp;USD each, if there’s space. Payments are made through a secure processor. We’ll never ask you to send card details by Discord, email, or phone.</p>
+      </li>
+      <li>
+        <h3>Compete at Foss</h3>
+        <p>Team check-in at Foss High School in Tacoma is {checkIn}&nbsp;PT (tentative). After check-in, teams play qualification matches, then alliance selection, playoffs, and awards.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="ask" aria-labelledby="ask-title">
+    <div class="ask__intro">
+      <h2 id="ask-title" class="display">Questions?</h2>
+      <div class="ask__row">
+        <p class="lede">Ask the WCI team anything. Email us or message us on Discord.</p>
+        <a class="btn btn--ghost" href={url("/contact")}>All the ways to contact us <Arrow /></a>
+      </div>
+    </div>
+    <ul class="ask__list">
+      <li><a href={`mailto:${links.email}`} title={links.email}>Email <Arrow size={18} /></a></li>
+      <li><a href={url("/discord")} {...offsite("/discord")}>Discord <Arrow dir="out" size={18} /></a></li>
+      <li><a href={links.instagram} {...offsite(links.instagram)}>Instagram <Arrow dir="out" size={18} /></a></li>
+      <li><a href={links.youtube} {...offsite(links.youtube)}>YouTube <Arrow dir="out" size={18} /></a></li>
+      <li><a href={links.phoneUrl}>{links.phone} <Arrow size={18} /></a></li>
+    </ul>
+  </section>
+
+  <script src="../scripts/home.ts"></script>
+</Base>

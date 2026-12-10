@@ -1,0 +1,28 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import Arrow from "../../components/Arrow.astro";
+import { roleGroups } from "../../data/roles";
+import { url } from "../../lib/url";
+import { leavesSite, offsite } from "../../lib/offsite";
+
+const form = "/volunteer";
+---
+<SubPage lede="Pick the roles you’re interested in on the signup form.">
+  {roleGroups.map((group) => (
+    <section class="block">
+      <h2>{group.title}</h2>
+      <p class="block__soft">{group.intro}</p>
+      <ul class="entries">
+        {group.roles.map((role) => (
+          <li class="entry">
+            <h3>{role.name}</h3>
+            <p>{role.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <div class="actions">
+    <a class="btn btn--sun" href={url(form)} {...offsite(form)}>Sign up to volunteer <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
+  </div>
+</SubPage>

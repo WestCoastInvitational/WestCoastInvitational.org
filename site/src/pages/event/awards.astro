@@ -1,0 +1,17 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import Soon from "../../components/Soon.astro";
+---
+<SubPage lede="Trophies for the winning and finalist alliances, plus the WCI Board Award for one team.">
+  <section class="block">
+    <h2>Trophies</h2>
+    <dl class="dlist">
+      <div><dt>Alliance trophies</dt><dd>Winning Alliance Captain, Winning Alliance Partner, Finalist Alliance Captain, and Finalist Alliance Partner.</dd></div>
+      <div><dt>WCI Board Award</dt><dd>Given to one team, chosen by the WCI Board.</dd></div>
+    </dl>
+  </section>
+  <div class="soonlist">
+    <Soon id="specialAwards" note="There will be new awards this year." />
+    <Soon id="awardsManual" />
+  </div>
+</SubPage>

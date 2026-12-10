@@ -1,0 +1,29 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import Cards from "../../components/Cards.astro";
+import Arrow from "../../components/Arrow.astro";
+import { event } from "../../data/event";
+import { gettingHere } from "../../data/travel";
+import { offsite } from "../../lib/offsite";
+
+const { venue } = event;
+// The first sentence of each Getting Here option; the full text and links are on that page.
+const firstSentence = (text: string) => text.split(/(?<=\.)\s+/)[0];
+---
+<SubPage>
+  <!-- where it is on the left, how to get there on the right -->
+  <section class="answer" aria-labelledby="answer-title">
+    <div class="answer__lead">
+      <h2 id="answer-title" class="display display--sm answer__title">{venue.name}</h2>
+      <address class="answer__address">{venue.street}<br />{venue.cityLine}</address>
+      <div class="actions">
+        <a class="btn btn--dusk" href={venue.mapUrl} {...offsite(venue.mapUrl)}>Open in Maps <Arrow dir="out" /></a>
+      </div>
+    </div>
+    <dl class="answer__facts answer__facts--text">
+      {gettingHere.map((option) => <div><dt>{option.heading}</dt><dd>{firstSentence(option.body)}</dd></div>)}
+      <div><dt>Driving</dt><dd>Free parking on site in the Foss lot.</dd></div>
+    </dl>
+  </section>
+  <Cards />
+</SubPage>

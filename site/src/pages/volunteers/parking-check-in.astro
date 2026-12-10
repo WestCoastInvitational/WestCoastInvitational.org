@@ -1,0 +1,19 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import Soon from "../../components/Soon.astro";
+import { scheduleItem } from "../../data/schedule";
+
+const arrive = scheduleItem("Volunteers arrive");
+---
+<SubPage lede="Park on site at Foss.">
+  <section class="block">
+    <h2>Arriving</h2>
+    <dl class="dlist">
+      <div><dt>Parking</dt><dd>Free parking on site in the Foss lot.</dd></div>
+      <div><dt>Volunteers arrive</dt><dd>{arrive.time} PT</dd></div>
+    </dl>
+  </section>
+  <div class="soonlist soonlist--one">
+    <Soon id="volunteerCheckIn" />
+  </div>
+</SubPage>

@@ -1,0 +1,17 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import Places from "../../components/Places.astro";
+import { restaurantGroups, placesCheckedOn } from "../../data/travel";
+---
+<SubPage lede="Quick lunches close to Foss, plus spots for a team dinner.">
+  {restaurantGroups.map((group) => (
+    <section class="block">
+      <h2>{group.title}</h2>
+      <p class="block__soft">{group.intro}</p>
+      <Places places={group.places} />
+    </section>
+  ))}
+  <div class="block">
+    <p class="block__soft">Hours and prices come from Google Maps listings ({placesCheckedOn}) and can change, so check before you go.</p>
+  </div>
+</SubPage>

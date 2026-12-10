@@ -1,0 +1,20 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import Soon from "../../components/Soon.astro";
+import Arrow from "../../components/Arrow.astro";
+import { links } from "../../data/links";
+import { event } from "../../data/event";
+
+const mail = `mailto:${links.email}?subject=Sponsoring%20WCI%20'27`;
+---
+<SubPage lede={`Want every team at ${event.short} to see your name?`}>
+  <section class="block">
+    <h2>How to sponsor</h2>
+    <p>Email the WCI team to get started.</p>
+    <div class="actions"><a class="btn btn--dusk" href={mail}>Email us to sponsor <Arrow /></a></div>
+  </section>
+  <div class="soonlist">
+    <Soon id="opportunities" />
+    <Soon id="sponsorPacket" />
+  </div>
+</SubPage>

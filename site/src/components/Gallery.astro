@@ -1,0 +1,66 @@
+---
+import { getImage } from "astro:assets";
+import { galleryRows, galleryImage, galleryYear } from "../data/gallery";
+import { photoYears } from "../data/photos";
+import Lightbox from "./Lightbox.astro";
+
+const FULL_WIDTH = 1600;
+// Seconds for each row to move by one row-height, so adding photos makes a row longer, not faster.
+// Negative scrolls the other way.
+const PACE = [8.8, -7.2, 12.5];
+
+/** For photos without their own description: which WCI it's from. */
+function yearAlt(file: string) {
+  const year = photoYears.find((y) => y.year === galleryYear(file));
+  if (!year) throw new Error(`No photo year for gallery photo: ${file}`);
+  return `${year.title} at ${year.venue}`;
+}
+
+const rows = await Promise.all(
+  galleryRows.map((row) =>
+    Promise.all(
+      row.map(async ({ file, alt = yearAlt(file) }) => {
+        const src = galleryImage(file);
+        const thumb = await getImage({ src, width: Math.min(900, src.width), format: "webp" });
+        const full = await getImage({ src, width: Math.min(FULL_WIDTH, src.width), format: "webp" });
+        const width = Math.min(900, src.width);
+        return { alt, thumb: thumb.src, full: full.src, width, height: Math.round((width * src.height) / src.width), ratio: src.width / src.height };
+      })
+    )
+  )
+);
+---
+<div class="gallery" role="group" aria-label="Photos from past WCI events">
+  {rows.map((row, r) => (
+    <div class={`gallery__row gallery__row--${r + 1}`} data-loop={(PACE[r] * row.reduce((width, photo) => width + photo.ratio, 0)).toFixed(1)}>
+      <div class="gallery__track">
+        {[0, 1].map((copy) => {
+          // The second copy only exists to make the loop seamless.
+          const real = copy === 0;
+          const Tag = real ? "button" : "div";
+          return (
+            <div class="gallery__half" aria-hidden={real ? undefined : "true"}>
+              {row.map((photo) => (
+                <Tag
+                  class="gallery__photo"
+                  data-full={photo.full}
+                  data-alt={photo.alt}
+                  data-ratio={photo.ratio}
+                  {...(real ? { type: "button", "aria-label": `Expand photo: ${photo.alt}` } : {})}
+                >
+                  <span class="gallery__clip">
+                    <img src={photo.thumb} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                  </span>
+                </Tag>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  ))}
+</div>
+
+<Lightbox />
+
+<script src="../scripts/gallery.ts"></script>

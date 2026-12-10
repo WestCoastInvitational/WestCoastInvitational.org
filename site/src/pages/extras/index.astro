@@ -1,0 +1,47 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import Soon from "../../components/Soon.astro";
+import { extras, isReady, extraPath } from "../../data/extras";
+import { url } from "../../lib/url";
+
+// Every name links to its page; one line covers everything that's still to come.
+const waiting = extras.some((e) => !isReady(e));
+
+// Roughly how wide a name is set in the lineup, in em: Archivo black at width 125, upper case.
+// Measured in the browser (letters about .93em, spaces .29em), plus a little slack so lines never overflow.
+// The dot between names is .28em with .8em either side (page.css).
+const LETTER = 0.93;
+const SPACE = 0.29;
+const DOT = 0.28 + 0.8 * 2;
+const SLACK = 1.04;
+const em = (title: string) => [...title].reduce((width, c) => width + (c === " " ? SPACE : LETTER), 0) * SLACK;
+
+const tiers = [1, 2, 3].map((tier) => {
+  const list = extras.filter((e) => e.tier === tier);
+  const widths = list.map((e) => em(e.title));
+  return {
+    list,
+    // all of the tier on one line, dots included
+    line: widths.reduce((a, b) => a + b, 0) + DOT * SLACK * Math.max(0, list.length - 1),
+    longest: Math.max(1, ...widths),
+  };
+});
+const [t1] = tiers;
+const sizes = (n: number) => n.toFixed(3);
+---
+<SubPage>
+  <div class="lineup" style={`--t1-line: ${sizes(t1.line)}; --t1-longest: ${sizes(t1.longest)}`}>
+    {tiers.filter((t) => t.list.length).map((t) => (
+      <ul class={`tier t${t.list[0].tier}`} style={`--line: ${sizes(t.line)}; --longest: ${sizes(t.longest)}`}>
+        {/* the spaces between names are where a tier may wrap */}
+        {t.list.map((extra) => (
+          <>
+            {" "}
+            <li><a href={url(extraPath(extra))}>{extra.title}</a></li>
+          </>
+        ))}
+      </ul>
+    ))}
+  </div>
+  {waiting && <p class="lineup__note"><Soon subject="Details and times" /></p>}
+</SubPage>

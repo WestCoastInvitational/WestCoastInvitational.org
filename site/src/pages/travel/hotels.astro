@@ -1,0 +1,19 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import Places from "../../components/Places.astro";
+import { hotels, hotelIntro, hotelTips, placesCheckedOn } from "../../data/travel";
+---
+<SubPage lede={hotelIntro}>
+  <section class="block">
+    <h2>Where to stay</h2>
+    <p class="block__soft">Distances are from Foss High School.</p>
+    <Places places={hotels} />
+  </section>
+  <section class="block">
+    <h2>Booking tips</h2>
+    <ul class="bullets">
+      {hotelTips.map((tip) => <li>{tip}</li>)}
+    </ul>
+    <p class="block__soft">Details come from Google Maps listings ({placesCheckedOn}) and can change, so check with the hotel before you book.</p>
+  </section>
+</SubPage>

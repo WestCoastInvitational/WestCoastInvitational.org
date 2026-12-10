@@ -1,0 +1,227 @@
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex; align-items: center;
+  padding: 7rem var(--gutter) 9rem;
+  overflow: hidden;
+  isolation: isolate;
+  --sea: 7rem; --size: 98vmin;
+}
+.sunset {
+  position: absolute; z-index: -1;
+  /* centre of the rings sits on the horizon (top of the sea) */
+  right: -12vmin; bottom: calc(var(--sea) - var(--size) / 2);
+  width: var(--size); height: var(--size);
+  will-change: transform;
+}
+.sunset__rings { width: 100%; height: 100%; }
+.sea {
+  position: absolute; z-index: -1; inset: auto 0 0 0;
+  height: var(--sea);
+  background: var(--sky);
+}
+/* a size container, so the title is sized to the real column (cqi), not the window */
+.hero__copy { width: 100%; max-width: 64rem; pointer-events: none; container-type: inline-size; }
+/* the empty space beside the words must not block the sunset */
+.hero__copy > * { pointer-events: auto; width: fit-content; max-width: 100%; }
+.hero__title {
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: .84;
+  letter-spacing: -.02em;
+  display: flex; flex-direction: column;
+  /* one scale for all three lines, set by INVITATIONAL (9.24em wide at wdth 125): it fills the column,
+     or 12svh on short screens so the hero still fits one screen */
+  --u: min(100cqi / 9.4, 12svh);
+}
+/* WEST COAST is 8.7em wide, so at 1.06× it lines up with INVITATIONAL: one flush block, never a wrapped line */
+.hero__title .l1 { font-size: calc(var(--u) * 1.06); font-variation-settings: "wdth" 125; }
+.hero__title .l2 { font-size: var(--u); font-variation-settings: "wdth" 125; }
+/* ’27 is the loudest line: twice the scale, held to 15svh where the screen is short */
+.hero__title .l3 { font-size: min(10.5rem, var(--u) * 2, 15svh); font-variation-settings: "wdth" 125; color: var(--sun); line-height: .8; }
+.hero__when {
+  margin-top: 1.6rem;
+  font-weight: 800; font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-variation-settings: "wdth" 110;
+  display: flex; flex-wrap: wrap; gap: .25rem .8rem;
+  text-wrap: balance;
+}
+.hero__sep { color: var(--coral); }
+
+.countdown { margin-top: 1.8rem; display: flex; gap: clamp(1rem, 2.6vw, 2.25rem); }
+.countdown div { display: flex; flex-direction: column; }
+.countdown b {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900; font-variation-settings: "wdth" 100;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.countdown span { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dusk-soft); margin-top: .35rem; }
+
+.hero__actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+
+/* ---------- marquee ---------- */
+.marquee { display: flex; align-items: center; color: var(--ink); overflow: hidden; }
+.marquee__track {
+  display: flex; align-items: center; gap: 2rem; width: max-content; flex: none; white-space: nowrap;
+  font-weight: 900; font-variation-settings: "wdth" 125; text-transform: uppercase;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  animation: marquee 38s linear infinite;
+}
+.marquee__track i { width: .55em; height: .55em; border-radius: 50%; background: var(--sun); flex: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- about ---------- */
+.about { padding: var(--section-pad) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 4vw, 3rem); }
+.about__intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem 4rem; align-items: end; }
+/* "WASHINGTON'S" is the longest word; keep it inside a phone screen */
+.about__side { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); justify-items: start; }
+.about__intro .display { font-size: min(clamp(2.6rem, 6.4vw, 6rem), (100vw - 2 * var(--gutter)) / 10.5); }
+/* three rows of different heights, drifting at different speeds */
+.gallery {
+  --gap: clamp(.5rem, .9vw, .85rem);
+  display: grid; gap: var(--gap);
+  margin-inline: calc(var(--gutter) * -1);
+}
+.gallery__row { overflow: hidden; }
+.gallery__row--1 { height: clamp(11rem, 24vw, 24rem); }
+.gallery__row--2 { height: clamp(8rem, 15vw, 15rem); }
+.gallery__row--3 { height: clamp(9.5rem, 19vw, 19rem); }
+/* moved by scripts/gallery.ts */
+.gallery__track { display: flex; width: max-content; height: 100%; will-change: transform; }
+.gallery__half { display: flex; flex: none; gap: var(--gap); padding-right: var(--gap); height: 100%; }
+.gallery__photo {
+  position: relative; display: block; flex: none; height: 100%; padding: 0; border: 0;
+  background: none; cursor: zoom-in;
+}
+/* covers the gap after each photo, so the cursor is always on a photo */
+.gallery__photo::after { content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: var(--gap); }
+.gallery__photo:focus-visible { outline-offset: -3px; }
+.gallery__clip { display: block; height: 100%; overflow: hidden; border-radius: 14px; background: linear-gradient(rgba(255, 244, 230, .06), rgba(255, 244, 230, .02)); } /* faint stand-in while a photo loads */
+/* photos sit slightly zoomed in, so hovering can zoom out to show more */
+.gallery__photo img { width: auto; max-width: none; height: 100%; scale: 1.14; transition: scale .7s var(--ease); }
+.gallery__photo:focus-visible img { scale: 1; }
+@media (hover: hover) {
+  .gallery__photo:hover img { scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__track { will-change: auto; }
+  .gallery__row { overflow-x: auto; }
+  .gallery__half + .gallery__half { display: none; }
+  .gallery__photo img { transition: none; }
+}
+/* ---------- sponsors ---------- */
+.backers { display: grid; gap: 1.5rem; border-top: 2px solid var(--dusk-2); padding-top: 2rem; }
+.backers__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+.backers__head h2 {
+  font-weight: 900; font-variation-settings: "wdth" 125; text-transform: uppercase;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.05;
+}
+/* logos are made for light backgrounds, so they sit on paper tiles */
+.backers__list { display: flex; flex-wrap: wrap; gap: clamp(.5rem, .9vw, .85rem); }
+.backers__list li { flex: 1 1 14rem; max-width: 22rem; min-height: 7.5rem; }
+.backers__list li > a, .backers__list li > span {
+  height: 100%; display: grid; place-items: center; padding: 1.5rem 2rem;
+  background: var(--paper); color: var(--ink); border-radius: 14px; text-decoration: none; font-weight: 800;
+  transition: transform .4s var(--ease), color .2s, box-shadow .2s;
+}
+.backers__list li > a:hover { transform: translateY(-3px); }
+.backers__list img { width: auto; height: 3.25rem; max-width: 100%; }
+
+/* ---------- at a glance (paper) ---------- */
+.glance { background: var(--paper); color: var(--ink); padding: var(--section-pad) var(--gutter); }
+.glance__title { margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); counter-reset: step; border-top: 3px solid var(--ink); }
+.steps li { counter-increment: step; padding: 2rem 2rem 0 0; }
+.steps li::before {
+  content: counter(step);
+  display: block;
+  font-weight: 900; font-variation-settings: "wdth" 125;
+  font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1;
+  color: var(--coral-ink); /* coral on paper is 2.7:1; this one is 5.3:1 */
+  margin-bottom: 1rem;
+}
+.steps h3 { font-size: 1.5rem; font-weight: 900; font-variation-settings: "wdth" 115; margin-bottom: .5rem; }
+.steps p { color: var(--ink-soft); max-width: 34ch; }
+.steps .link { display: inline-block; margin-top: .9rem; }
+
+/* ---------- questions ---------- */
+.ask {
+  padding: var(--section-pad) var(--gutter) clamp(1rem, 2vw, 2rem);
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 2.5rem 5rem; align-items: start;
+}
+/* "QUESTIONS?" is one 8.5em word; keep it inside a 360px phone */
+.ask .display { font-size: min(clamp(2.6rem, 6.4vw, 6rem), (100vw - 2 * var(--gutter)) / 8.6); }
+.ask__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.25rem; }
+.ask__row .lede { flex: 1 1 18rem; }
+/* it wraps to its own line before it shrinks; on the narrowest phones the label wraps instead of pushing the page sideways */
+.ask__row .btn { flex: 0 1 auto; text-wrap: balance; }
+.ask__list { border-top: 2px solid var(--dusk-2); }
+.ask__list li { border-bottom: 2px solid var(--dusk-2); display: flex; justify-content: space-between; align-items: center; }
+.ask__list a, .ask__list li > span {
+  display: flex; flex: 1; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.15rem 0; font-weight: 800; font-size: clamp(1.05rem, 1.7vw, 1.35rem); font-variation-settings: "wdth" 110;
+}
+.ask__list a { color: var(--paper); text-decoration: none; overflow-wrap: anywhere; transition: color .2s, padding .4s var(--ease); }
+.ask__list a:hover { color: var(--sun); padding-left: .4rem; }
+.ask__list li > span { color: var(--on-dusk-soft); }
+.ask__list em { font-style: normal; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); }
+.ask__list svg { flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+  .sunset { transform: none !important; }
+  .ask__list a:hover { padding-left: 0; }
+  .backers__list li > a:hover { transform: none; }
+}
+
+/* ---------- responsive ---------- */
+/* short landscape screens: tighten the hero so the marquee stays on the first screen */
+@media (orientation: landscape) and (max-height: 780px) {
+  .hero { --sea: 5.5rem; padding-top: 6rem; padding-bottom: calc(var(--sea) + 1.5rem); }
+  .hero__when { margin-top: 1.2rem; }
+  .countdown { margin-top: 1.2rem; }
+  .hero__actions { margin-top: 1.6rem; }
+}
+/* narrow landscape: slide the sun further right so it clears the buttons */
+@media (max-width: 1180px) and (orientation: landscape) {
+  .sunset { right: -32vmin; }
+}
+/* portrait tablets: stack the copy on top, the half-set sun underneath it */
+@media (max-width: 1080px) and (orientation: portrait) {
+  /* --fit is set by home.ts to the gap between the buttons and the sea, so the whole hero fits one screen */
+  .hero { --size: var(--fit, 50vw); align-items: flex-start; padding-top: 7rem; padding-bottom: calc(var(--sea) + 5rem); }
+  .sunset { right: auto; left: calc(var(--cx, 70%) - var(--size) / 2); }
+}
+@media (max-width: 900px) {
+  .about__intro, .ask { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .hero { --sea: 4.5rem; padding-bottom: calc(var(--sea) + 3rem); padding-top: 6.5rem; }
+  /* date above venue, so the separator can't dangle at the end of a line */
+  .hero__when { flex-direction: column; }
+  .hero__sep { display: none; }
+  .hero__actions { margin-top: 1.75rem; gap: .6rem; }
+  .steps { grid-template-columns: 1fr; }
+  .steps li { padding-right: 0; }
+  .steps li:not(:last-child) { padding-bottom: 2rem; border-bottom: 1px solid rgba(18, 24, 51, .18); }
+  .countdown b { font-size: 2rem; }
+}
+/* short phones (iPhone SE and similar): tighten so the marquee still shows on the first screen */
+@media (max-width: 640px) and (max-height: 720px) {
+  .hero { --sea: 3.75rem; padding-top: 5.5rem; padding-bottom: calc(var(--sea) + 1.5rem); }
+  .hero__when { margin-top: 1rem; }
+  .countdown { margin-top: 1rem; }
+  .hero__actions { margin-top: 1.2rem; }
+  .marquee__track { font-size: 1.2rem; }
+}
+
+/* home footer: a lower sunrise, so it doesn't open a big gap under Questions */
+footer.foot--home { --dome: clamp(7rem, 26vw, 19rem); --headroom: clamp(1.5rem, 3vw, 2.5rem); }
+/* wide screens: the sunrise sits under the Questions copy, filling the space left of the contact list */
+@media (min-width: 1000px) {
+  footer.foot--home { margin-top: calc(-1 * clamp(8rem, 11vw, 13rem)); }
+  footer.foot--home .foot__sunrise svg { left: var(--gutter); translate: 0 0; }
+}

@@ -1,0 +1,26 @@
+---
+import Arrow from "./Arrow.astro";
+import type { Place } from "../data/travel";
+import { offsite } from "../lib/offsite";
+
+interface Props {
+  places: Place[];
+}
+const { places } = Astro.props;
+---
+<ul class="entries">
+  {places.map((place) => {
+    // The arrow stays on the same line as the name's last word, so it never wraps alone.
+    const split = place.name.lastIndexOf(" ") + 1;
+    return (
+      <li class="entry">
+        <h3>
+          <a href={place.mapUrl} {...offsite(place.mapUrl)}>{place.name.slice(0, split)}<span class="entry__nowrap">{place.name.slice(split)} <Arrow dir="out" size={16} /></span></a>
+        </h3>
+        <p class="entry__meta">{place.where && <><span class="entry__where">{place.where}</span>{" "}</>}<span class="entry__address">{place.address}</span></p>
+        {place.food && <p class="entry__tag">{place.food}</p>}
+        <p>{place.notes}</p>
+      </li>
+    );
+  })}
+</ul>

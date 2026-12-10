@@ -1,0 +1,41 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import Soon from "../../components/Soon.astro";
+import Arrow from "../../components/Arrow.astro";
+import { presentingSponsors, eventSponsors, type Sponsor } from "../../data/sponsors";
+import { links } from "../../data/links";
+import { event } from "../../data/event";
+import { url } from "../../lib/url";
+import { offsite } from "../../lib/offsite";
+
+const tiers: { id: string; title: string; list: Sponsor[] }[] = [
+  { id: "presenting", title: "Presenting sponsor", list: presentingSponsors },
+  { id: "event", title: "Event sponsors", list: eventSponsors },
+];
+const mail = `mailto:${links.email}?subject=Sponsoring%20WCI%20'27`;
+---
+<SubPage tone="white">
+  {tiers.map((tier) => (
+    <section class:list={["sponsortier", `sponsortier--${tier.id}`]}>
+      <h2>{tier.title}</h2>
+      {tier.list.length ? (
+        <ul>
+          {tier.list.map((s) => {
+            const mark = s.logo ? <img src={url(s.logo)} alt={s.name} /> : s.name;
+            return <li>{s.url ? <a href={s.url} {...offsite(s.url)}>{mark}</a> : mark}</li>;
+          })}
+        </ul>
+      ) : (
+        <p><Soon /></p>
+      )}
+    </section>
+  ))}
+  <section class="sponsorcta">
+    <h2>Become a sponsor</h2>
+    <p>Want every team at {event.short} to see your name? Email the WCI team to get started.</p>
+    <div class="actions">
+      <a class="btn btn--dusk" href={mail}>Email us to sponsor <Arrow /></a>
+      <a class="link" href={url("/sponsors/become")}>Sponsorship details</a>
+    </div>
+  </section>
+</SubPage>

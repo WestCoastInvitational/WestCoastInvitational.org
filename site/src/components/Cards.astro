@@ -1,0 +1,18 @@
+---
+import Arrow from "./Arrow.astro";
+import { findPage, navPages } from "../data/nav";
+import { url, sitePath } from "../lib/url";
+
+const { section } = findPage(sitePath(Astro.url.pathname));
+const pages = navPages(section);
+---
+<ul class="cards">
+  {pages.map((p) => (
+    <li>
+      <a href={url(p.path)}>
+        <span class="cards__title">{p.title}<Arrow size={22} /></span>
+        {p.blurb && <span class="cards__blurb">{p.blurb}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

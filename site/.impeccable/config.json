@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/Lightbox.astro"
+        ],
+        "createdAt": "2026-12-08T04:55:04.484Z",
+        "reason": "Claude: lightbox <img> src is filled in by scripts/lightbox.ts before the dialog is shown; markup moved unchanged from Gallery.astro. Mirrors the root config because the hook reads config from its working directory."
+      }
+    ]
+  }
+}

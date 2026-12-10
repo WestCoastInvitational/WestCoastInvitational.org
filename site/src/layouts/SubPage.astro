@@ -1,0 +1,73 @@
+---
+import "../styles/page.css";
+import Base from "./Base.astro";
+import Arrow from "../components/Arrow.astro";
+import { findPage, navPages, type Tone } from "../data/nav";
+import { event } from "../data/event";
+import { url, sitePath } from "../lib/url";
+
+interface Props {
+  lede?: string;
+  /** Overrides the section color for this one page. */
+  tone?: Tone;
+}
+const { lede, tone } = Astro.props;
+const here = sitePath(Astro.url.pathname);
+const { section, page, isHub, prev, next } = findPage(here);
+const sidePages = navPages(section);
+// A side menu with one page in it would only point back at this page.
+const showSide = !isHub && sidePages.length > 1;
+const description = lede ?? page.blurb;
+// Every title is the same size. Only a word too wide for the line shrinks it, just enough to stay whole,
+// so --longest is the widest word's width in em, from the title face's letter widths (Archivo, wdth 125,
+// weight 900, capitals). They're rounded up, so a word never measures narrower than it really is.
+// Anything not listed counts as 1em. A title can also break after a hyphen.
+const EM: Record<string, number> = {
+  A: .96, B: .93, C: .94, D: .94, E: .86, F: .81, G: 1.01, H: 1.01, I: .4, J: .77, K: .99, L: .79, M: 1.18,
+  N: 1.01, O: 1.01, P: .87, Q: 1.01, R: .95, S: .88, T: .88, U: .99, V: .94, W: 1.23, X: .96, Y: .97, Z: .88,
+  "&": 1.07, "-": .42, "’": .33, "'": .33, ".": .38, ",": .38, ":": .37, "?": .75, "!": .39, "/": .31,
+};
+const wordEm = (word: string) => [...word.toUpperCase()].reduce((em, c) => em + (EM[c] ?? 1), 0);
+const longestWord = Math.max(...page.title.split(/\s+|(?<=-)/).map(wordEm)).toFixed(2);
+---
+<Base title={`${page.title} · ${event.short}`} description={description}>
+  <header class="subhead">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={url("/")}>Home</a></li>
+        {!isHub && <li><a href={url(section.path)}>{section.title}</a></li>}
+        <li aria-current="page">{page.title}</li>
+      </ol>
+    </nav>
+    <h1 class="display subhead__title" style={`--longest: ${longestWord}`}>{page.title}</h1>
+    {description && <p class="lede subhead__lede">{description}</p>}
+  </header>
+
+  <div class="sub" data-tone={tone ?? section.tone}>
+    <div class:list={["sub__grid", { "sub__grid--solo": !showSide }]}>
+      {showSide && (
+        <aside class="sub__side">
+          <nav aria-label={`${section.title} pages`}>
+            <a class="sub__sidehead" href={url(section.path)}>{section.title}</a>
+            <ul>
+              {sidePages.map((p) => (
+                <li>
+                  <a href={url(p.path)} aria-current={p.path === here ? "page" : undefined}>{p.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      )}
+      <div class="sub__main">
+        <slot />
+        {(prev || next) && (
+          <nav class="pager" aria-label="Previous and next page">
+            {prev && <a class="pager__prev" href={url(prev.path)} rel="prev"><Arrow dir="left" size={18} /><span class="sr-only">Previous: </span><span>{prev.title}</span></a>}
+            {next && <a class="pager__next" href={url(next.path)} rel="next"><span class="sr-only">Next: </span><span>{next.title}</span><Arrow size={18} /></a>}
+          </nav>
+        )}
+      </div>
+    </div>
+  </div>
+</Base>

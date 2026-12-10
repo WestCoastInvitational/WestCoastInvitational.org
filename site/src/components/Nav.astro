@@ -1,0 +1,83 @@
+---
+import logo from "../assets/wci-27-white.svg";
+import { sections, navPages } from "../data/nav";
+import { quickItems } from "../data/quick";
+import { url, sitePath } from "../lib/url";
+import { offsite } from "../lib/offsite";
+
+const here = sitePath(Astro.url.pathname);
+const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`);
+---
+<header class="nav" id="top">
+  <a class="nav__brand" href={url("/")}>
+    <img src={logo.src} alt="West Coast Invitational ’27" width={logo.width} height={logo.height} />
+  </a>
+  <!-- narrow screens only: opens the menu with the cursor already in the search box (scripts/search.ts) -->
+  <button class="nav__find" type="button" aria-controls="nav-links">
+    <span class="sr-only">Search the site</span>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+  </button>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">
+    <span class="sr-only">Menu</span>
+    <!-- global.css shows one icon or the other from aria-expanded -->
+    <svg class="nav__icon nav__icon--open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    <svg class="nav__icon nav__icon--close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+  </button>
+  <nav id="nav-links" class="nav__links" aria-label="Main">
+    <ul class="nav__list">
+      {sections.map((s) => {
+        const pages = navPages(s);
+        return (
+          <li class="nav__item">
+            <a class="nav__top" href={url(s.path)} aria-current={isCurrent(s.path) ? "true" : undefined}>{s.menu}</a>
+            {pages.length > 0 && (
+              <button class="nav__more" aria-expanded="false" aria-label={`${s.title} pages`}>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <ul class="nav__drop">
+                {pages.map((p) => (
+                  <li>
+                    <a href={url(p.path)} aria-current={here === p.path ? "page" : undefined}>{p.title}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+    <div class="search" role="search">
+      <label class="search__field">
+        <span class="sr-only">Search the site</span>
+        <svg class="search__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
+        <input
+          class="search__input"
+          type="search"
+          placeholder="Search"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+          aria-keyshortcuts="/ Control+K Meta+K"
+        />
+        <kbd class="search__key" aria-hidden="true" title="Press / to search">/</kbd>
+      </label>
+      <div class="search__panel" id="search-panel" hidden>
+        <div class="search__start">
+          <p class="search__head">Quick links</p>
+          <ul>
+            {quickItems.filter((q) => q.href).map((q) => (
+              <li><a href={url(q.href!)} {...offsite(q.href!)}>{q.label}</a></li>
+            ))}
+            <li><a href={url("/teams/quick-links")}>All quick links</a></li>
+          </ul>
+        </div>
+        <p class="search__status" aria-live="polite"></p>
+        <ul class="search__results" id="search-results" role="listbox" aria-label="Search results"></ul>
+      </div>
+    </div>
+    <a class="btn btn--sun btn--sm" href={url("/signup")} {...offsite("/signup")}>Team signup</a>
+  </nav>
+</header>

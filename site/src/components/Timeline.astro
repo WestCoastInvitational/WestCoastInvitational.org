@@ -1,0 +1,37 @@
+---
+import { schedule, scheduleParts, type ScheduleItem, type SchedulePart } from "../data/schedule";
+
+// Rows stay in schedule order. Each run of rows from the same part of the day gets its own heading.
+const groups: { part: SchedulePart; items: ScheduleItem[] }[] = [];
+for (const item of schedule) {
+  const last = groups.at(-1);
+  if (last?.part === item.part) last.items.push(item);
+  else groups.push({ part: item.part, items: [item] });
+}
+---
+<div class="timeline-groups">
+  {groups.map(({ part, items }) => {
+    const { title, note } = scheduleParts[part];
+    return (
+      <div class="timeline-group">
+        <h3>{title}</h3>
+        {note && <p>{note}</p>}
+        <ol class="timeline">
+          {items.map((item) => (
+            <li>
+              <time>{item.time}</time>
+              <span>{item.label}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .timeline-groups { display: grid; gap: 2.25rem; }
+  .timeline-group { display: grid; gap: .5rem; }
+  .timeline-group h3 { font-size: 1.2rem; font-weight: 900; font-variation-settings: "wdth" 115; }
+  .timeline-group p { color: var(--soft); max-width: 62ch; margin-bottom: .25rem; }
+</style>

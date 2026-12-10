@@ -1,0 +1,42 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import Soon from "../../components/Soon.astro";
+import Arrow from "../../components/Arrow.astro";
+import { event } from "../../data/event";
+import { schedule } from "../../data/schedule";
+import { url } from "../../lib/url";
+import { offsite } from "../../lib/offsite";
+
+const { venue } = event;
+
+// Pulled from the schedule so arrival times only live in one place.
+const arrival = ["Venue opens", "Team check-in", "Robot inspection"].map((label) => {
+  const item = schedule.find((s) => s.label === label);
+  if (!item) throw new Error(`Schedule is missing "${label}"`);
+  return item;
+});
+---
+<SubPage lede={`${venue.name}, ${venue.city}`}>
+  <section class="block">
+    <h2>Address</h2>
+    <address class="bigaddress">{venue.street}<br />{venue.cityLine}</address>
+    <div class="actions">
+      <a class="btn btn--sun" href={venue.mapUrl} {...offsite(venue.mapUrl)}>Open in Maps <Arrow dir="out" /></a>
+      <a class="link" href={url("/travel")}>Travel, hotels &amp; visas</a>
+    </div>
+  </section>
+  <iframe class="mapframe" src={venue.mapEmbed} title={`Map of ${venue.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <section class="block">
+    <h2>Parking &amp; arrival</h2>
+    <dl class="dlist">
+      <div><dt>Parking</dt><dd>Free parking on site in the Foss lot.</dd></div>
+      {arrival.map((item) => <div><dt>{item.label}</dt><dd>{item.time}</dd></div>)}
+    </dl>
+    <p class="block__soft">Times are Pacific Time (PT) and tentative.</p>
+    <div class="actions"><a class="link" href={url("/event/schedule")}>See the full schedule</a></div>
+  </section>
+  <div class="soonlist">
+    <Soon id="loadIn" />
+    <Soon id="venueMap" />
+  </div>
+</SubPage>

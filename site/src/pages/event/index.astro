@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import SubPage from "../../layouts/SubPage.astro";
+import Cards from "../../components/Cards.astro";
+import Arrow from "../../components/Arrow.astro";
+import { event } from "../../data/event";
+import { schedule } from "../../data/schedule";
+import { offsite } from "../../lib/offsite";
+import photo from "../../assets/img/field-wide.jpg";
+
+const { venue } = event;
+// The header already gives the dates and venue; this answers "what time, and where exactly".
+const at = (label: string) => {
+  const item = schedule.find((s) => s.label === label);
+  if (!item) throw new Error(`Schedule is missing "${label}"`);
+  return item.time;
+};
+---
+<SubPage>
+  <section class="answer" aria-labelledby="answer-title">
+    <h2 id="answer-title" class="display display--sm answer__title">Venue opens {at("Venue opens")}</h2>
+    <div class="answer__body">
+      <dl class="answer__facts">
+        <div><dt>Team check-in</dt><dd>{at("Team check-in")}</dd></div>
+        <div><dt>Robot inspection</dt><dd>{at("Robot inspection")}</dd></div>
+        <div><dt>Address</dt><dd>{venue.name}, {venue.street}, {venue.cityLine}</dd></div>
+      </dl>
+      <p class="answer__note">Times are Pacific Time (PT) and tentative.</p>
+      <div class="actions">
+        <a class="btn btn--sun" href={venue.mapUrl} {...offsite(venue.mapUrl)}>Open in Maps <Arrow dir="out" /></a>
+      </div>
+    </div>
+  </section>
+  <Cards />
+  <figure class="photo">
+    <Image src={photo} alt="An emcee in a rainbow skirt speaks into a microphone beside the competition field while a match plays on the big screen" widths={[800, 1600]} sizes="100vw" />
+    <figcaption>WCI ’25</figcaption>
+  </figure>
+</SubPage>
