@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { schedule } from "../src/data/schedule";
+import { event } from "../src/data/event";
 import { sections, isSoon } from "../src/data/nav";
 import { extras, isReady, extraPath } from "../src/data/extras";
 import { soonText } from "../src/data/soon";
@@ -12,6 +13,16 @@ const time = (label: string) => {
   if (!item) throw new Error(`Schedule has no "${label}"`);
   return item.time;
 };
+
+test("the signup deadline shows wherever teams sign up, and isn't 'announcing soon' anymore", async ({ page }) => {
+  await page.goto("/teams/");
+  await expect(page.locator(".answer__facts div", { has: page.locator("dt", { hasText: "Signups close" }) }).locator("dd")).toHaveText(event.signupCloses);
+  await page.goto("/teams/signup/");
+  await expect(page.locator("main")).toContainText(`The form closes ${event.signupCloses}.`);
+  await expect(page.locator(".soonitem h2, .soonitem h3", { hasText: /deadline/i })).toHaveCount(0);
+  await page.goto("/");
+  await expect(page.locator(".steps")).toContainText(`Signups are open until ${event.signupCloses}.`);
+});
 
 test("venue arrival times come from the schedule", async ({ page }) => {
   await page.goto("/event/venue/");

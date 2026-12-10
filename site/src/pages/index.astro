@@ -89,7 +89,7 @@ const marquee = [event.dates, event.venue.name, event.venue.city, `${event.seaso
     <ol class="steps">
       <li>
         <h3>Sign up</h3>
-        <p>Signups are open now. Fill out the team signup form on Google Forms.</p>
+        <p>Signups are open until {event.signupCloses}. Fill out the team signup form on Google Forms.</p>
         <a class="link" href={url("/signup")}>Open the team signup form</a>
       </li>
       <li>

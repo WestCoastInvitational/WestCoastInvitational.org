@@ -1,5 +1,5 @@
 import type { ImageMetadata } from "astro";
-import { galleryRows, galleryImage } from "./gallery";
+import { galleryRows, galleryImage, galleryYear } from "./gallery";
 
 interface PhotoYearInfo {
   year: number;
@@ -21,18 +21,22 @@ export interface PhotoYear extends PhotoYearInfo {
 const files = import.meta.glob<ImageMetadata>("../assets/img/photos/*/*.jpg", { eager: true, import: "default" });
 
 /** Every photo in src/assets/img/photos/<year>, in file name order. Fails the build if the folder is empty. */
-function folder({ year, title, venue }: PhotoYearInfo) {
+function folder({ year }: PhotoYearInfo) {
   const keys = Object.keys(files)
     .filter((key) => key.startsWith(`../assets/img/photos/${year}/`))
     .sort();
   if (keys.length === 0) throw new Error(`No photos in src/assets/img/photos/${year}`);
-  return keys.map((key, i) => ({ src: files[key], alt: `${title} at ${venue}, photo ${i + 1} of ${keys.length}` }));
+  return keys.map((key) => ({ src: files[key] }));
 }
 
-/** A year of photos. Without a photo list, it reads the year's folder. */
-function photoYear(info: PhotoYearInfo, photos = folder(info)): PhotoYear {
+/** A year of photos. Without a photo list, it reads the year's folder. Photos without a description get a numbered one. */
+function photoYear(info: PhotoYearInfo, photos: { src: ImageMetadata; alt?: string }[] = folder(info)): PhotoYear {
   const note = [info.venue, info.date, `${info.season} season`].filter(Boolean).join(" · ");
-  return { ...info, note, photos };
+  return {
+    ...info,
+    note,
+    photos: photos.map(({ src, alt }, i) => ({ src, alt: alt ?? `${info.title} at ${info.venue}, photo ${i + 1} of ${photos.length}` })),
+  };
 }
 
 // Newest year first. Titles use a curly apostrophe and a no-break space, like event.short.
@@ -40,8 +44,11 @@ export const photoYears: PhotoYear[] = [
   photoYear({ year: 2026, title: "WCI ’26", venue: "North Tapps Middle School", season: "DECODE" }),
   photoYear(
     { year: 2025, title: "WCI ’25", venue: "Hazen High School", season: "INTO THE DEEP" },
-    // The same photos as the home page gallery.
-    galleryRows.flat().map(({ file, alt }) => ({ src: galleryImage(file), alt })),
+    // The ’25 photos in the home page gallery. The other years there come from their own folders, so they're already below.
+    galleryRows
+      .flat()
+      .filter(({ file }) => galleryYear(file) === 2025)
+      .map(({ file, alt }) => ({ src: galleryImage(file), alt })),
   ),
   photoYear({ year: 2024, title: "WCI ’24", venue: "Edmonds Heights K-12", date: "June 16, 2024", season: "CENTERSTAGE" }),
 ];

@@ -17,7 +17,6 @@ export const isPending = (item: SoonItem) => !item.text && !item.url;
 
 export const soon = {
   days: { label: "Schedule for each day" },
-  deadline: { label: "Signup deadline" },
   refund: { label: "Refund policy" },
   teamPacket: { label: "Team information packet" },
   volunteerPacket: { label: "Volunteer information packet" },

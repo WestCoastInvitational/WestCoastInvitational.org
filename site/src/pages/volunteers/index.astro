@@ -22,6 +22,7 @@ if (!arrive) throw new Error('Schedule is missing "Volunteers arrive"');
           <div><dt>Arrive</dt><dd>{arrive.time} PT (tentative)</dd></div>
           <div><dt>Parking</dt><dd>Free, in the Foss lot</dd></div>
         </dl>
+        <p class="answer__note">After you sign up, our volunteer coordinator will be in touch with your role and next steps.</p>
         <div class="actions">
           <a class="btn btn--sun" href={url(form)}>Sign up to volunteer <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
         </div>

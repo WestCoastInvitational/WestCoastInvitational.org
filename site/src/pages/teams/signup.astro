@@ -9,10 +9,11 @@ import { leavesSite } from "../../lib/offsite";
 
 const form = "/signup";
 ---
-<SubPage lede={`Team signups for ${event.short} are open now.`}>
+<SubPage lede={`Team signups for ${event.short} are open until ${event.signupCloses}.`}>
   <section class="block">
     <h2>Team signup form</h2>
     <p>The signup form is a Google Form. After you sign up, we’ll email you registration details and how to pay.</p>
+    <p>The form closes {event.signupCloses}. If there aren’t enough teams by then, we’ll reopen it for more signups.</p>
     <div class="actions">
       <a class="btn btn--sun" href={url(form)}>Open the team signup form <Arrow dir={leavesSite(form) ? "out" : "right"} /></a>
     </div>
@@ -25,8 +26,7 @@ const form = "/signup";
       <div><dt>Payment</dt><dd>Payments are made through a secure processor. We’ll never ask you to send card details by Discord, email, or phone.</dd></div>
     </dl>
   </section>
-  <div class="soonlist">
-    <Soon id="deadline" />
+  <div class="soonlist soonlist--one">
     <Soon id="refund" />
   </div>
   <div class="block">

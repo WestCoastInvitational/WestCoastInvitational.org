@@ -9,6 +9,8 @@ export const event = {
   season: "BIOBUZZ",
   // In US dollars. Extra robots only if there's space.
   fees: { team: "$75", extraRobot: "$35" },
+  // The team signup form closes on this day. If there aren't enough teams by then, it reopens.
+  signupCloses: "June 10, 2027",
   copyright: "Copyright © 2026 West Coast Invitational. Run by the WCI team.",
   venue: {
     name: "Foss High School",
