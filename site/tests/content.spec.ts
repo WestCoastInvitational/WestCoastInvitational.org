@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { schedule } from "../src/data/schedule";
 import { event } from "../src/data/event";
-import { sections, isSoon } from "../src/data/nav";
+import { sections, isSoon, navPages } from "../src/data/nav";
 import { extras, isReady, extraPath } from "../src/data/extras";
 import { soonText } from "../src/data/soon";
 
@@ -47,21 +47,20 @@ test("schedule page lists every row, all the same size", async ({ page }) => {
 });
 
 // Extras has its own lineup layout instead of cards.
-for (const section of sections.filter((s) => s.pages.length > 1 && s.id !== "extras")) {
-  test(`${section.path} hub cards match the menu`, async ({ page }) => {
+for (const section of sections.filter((s) => navPages(s).length > 1 && s.id !== "extras")) {
+  test(`${section.path} hub cards match the visible menu`, async ({ page }) => {
+    const visible = navPages(section);
     await page.goto(`${section.path}/`);
     const cards = page.locator(".cards li");
-    await expect(cards).toHaveCount(section.pages.length);
-    for (const [i, entry] of section.pages.entries()) {
+    await expect(cards).toHaveCount(visible.length);
+    for (const [i, entry] of visible.entries()) {
       const card = cards.nth(i);
       await expect(card.locator(".cards__title")).toHaveText(entry.title);
       await expect(card.locator("a")).toHaveAttribute("href", `${entry.path}/`);
       // A page with no blurb gets no caption element at all, not an empty one.
       if (entry.blurb) await expect(card.locator(".cards__blurb")).toHaveText(entry.blurb);
       else await expect(card.locator(".cards__blurb")).toHaveCount(0);
-      // Pages that only say "announcing soon" say so on their card too.
-      if (isSoon(entry)) await expect(card.locator(".soon")).toHaveText(soonText());
-      else await expect(card.locator(".soon")).toHaveCount(0);
+      await expect(card.locator(".soon")).toHaveCount(0);
     }
   });
 }
@@ -92,18 +91,25 @@ test("announcing-soon pages sit at the bottom of every menu", () => {
   }
 });
 
-test("the nav dropdowns list announcing-soon pages last, muted", async ({ page }) => {
+test("the nav dropdowns hide announcing-soon pages", async ({ page }) => {
   await page.goto("/");
   for (const [n, section] of sections.entries()) {
+    const visible = navPages(section);
     const links = page.locator(".nav__item").nth(n).locator(".nav__drop > li > a");
-    await expect(links).toHaveCount(section.pages.length);
-    for (const [i, entry] of section.pages.entries()) {
-      const link = links.nth(i);
-      await expect(link).toHaveAttribute("href", `${entry.path}/`);
-      if (isSoon(entry)) await expect(link).toHaveClass(/\bis-soon\b/);
-      else await expect(link).not.toHaveClass(/\bis-soon\b/);
+    await expect(links).toHaveCount(visible.length);
+    for (const [i, entry] of visible.entries()) {
+      await expect(links.nth(i)).toHaveAttribute("href", `${entry.path}/`);
     }
   }
+});
+
+test("side menus and pagers hide announcing-soon pages", async ({ page }) => {
+  await page.goto("/event/health-safety/");
+  const eventLinks = page.locator(".sub__side li a");
+  const visibleEvent = navPages(sections.find((s) => s.id === "event")!);
+  await expect(eventLinks).toHaveCount(visibleEvent.length);
+  await expect(page.locator(".pager__next")).toHaveCount(0);
+  await expect(page.locator('a[href="/event/food/"]')).toHaveCount(0);
 });
 
 test("menu has no links to removed pages", async ({ page }) => {

@@ -2,8 +2,7 @@
 import "../styles/page.css";
 import Base from "./Base.astro";
 import Arrow from "../components/Arrow.astro";
-import { findPage, isSoon, type Tone } from "../data/nav";
-import { soonText } from "../data/soon";
+import { findPage, navPages, type Tone } from "../data/nav";
 import { event } from "../data/event";
 import { url, sitePath } from "../lib/url";
 
@@ -15,8 +14,9 @@ interface Props {
 const { lede, tone } = Astro.props;
 const here = sitePath(Astro.url.pathname);
 const { section, page, isHub, prev, next } = findPage(here);
+const sidePages = navPages(section);
 // A side menu with one page in it would only point back at this page.
-const showSide = !isHub && section.pages.length > 1;
+const showSide = !isHub && sidePages.length > 1;
 const description = lede ?? page.blurb;
 // Every title is the same size. Only a word too wide for the line shrinks it, just enough to stay whole,
 // so --longest is the widest word's width in em, from the title face's letter widths (Archivo, wdth 125,
@@ -50,11 +50,9 @@ const longestWord = Math.max(...page.title.split(/\s+|(?<=-)/).map(wordEm)).toFi
           <nav aria-label={`${section.title} pages`}>
             <a class="sub__sidehead" href={url(section.path)}>{section.title}</a>
             <ul>
-              {section.pages.map((p) => (
+              {sidePages.map((p) => (
                 <li>
-                  <a class:list={{ "is-soon": isSoon(p) }} href={url(p.path)} aria-current={p.path === here ? "page" : undefined}>
-                    {p.title}{isSoon(p) && <span class="sr-only">: {soonText()}</span>}
-                  </a>
+                  <a href={url(p.path)} aria-current={p.path === here ? "page" : undefined}>{p.title}</a>
                 </li>
               ))}
             </ul>

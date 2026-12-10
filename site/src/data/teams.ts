@@ -17,7 +17,6 @@ export const teams2026: Team[] = [
   { number: "23511", name: "Seattle Solvers", logo: "23511.png" },
   { number: "23849", name: "Droid Force", logo: "23849.png" },
   { number: "24131", name: "Minutemen", logo: "24131.png" },
-  { number: "25444", name: "The Reckless", logo: "25444.jpg" },
   { number: "27393", name: "The FBI - FIRST Bot Inventors" },
   { number: "28395", name: "Pixel Raptors", logo: "28395.png" },
   { number: "30624", name: "Pangolins in Disguise", logo: "30624.png" },

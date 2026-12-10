@@ -8,9 +8,9 @@ export interface NavPage {
   /** Shown under the title on cards and the page header. Leave out if it would only repeat the title. */
   blurb?: string;
   /**
-   * For a page that only says "announcing soon": the soon.ts items it's waiting on. Hub cards and the
-   * side menu show it as not ready, and it sorts to the bottom of its section, until one of them gets text
-   * or a link. An empty list means it's waiting on nothing in soon.ts (an extra with no details yet).
+   * For a page that only says "announcing soon": the soon.ts items it's waiting on. Until one of them
+   * gets text or a link, the page stays hidden from navigation (menus, hub cards, and pagers).
+   * An empty list means it's waiting on nothing in soon.ts (an extra with no details yet).
    * Delete this once the page has anything else on it.
    */
   waitingOn?: SoonId[];
@@ -18,6 +18,9 @@ export interface NavPage {
 
 /** True while a page has nothing on it yet but "announcing soon". */
 export const isSoon = (page: NavPage) => Boolean(page.waitingOn?.every((id) => isPending(soon[id])));
+
+/** Pages in a section that are ready to show in navigation (hides "announcing soon" pages). */
+export const navPages = (section: NavSection) => section.pages.filter((p) => !isSoon(p));
 
 export type Tone = "dusk" | "dusk-2" | "ocean" | "sky" | "paper" | "white";
 
@@ -126,8 +129,8 @@ export const sections: NavSection[] = [
   },
 ];
 
-// Pages that only say "announcing soon" go to the bottom of their section, in every menu, hub and pager.
-// Each keeps its place among the others, and moves back up on its own once it has something on it.
+// Pages that only say "announcing soon" sort to the bottom of their section data,
+// and stay hidden from navigation until they have content.
 for (const section of sections) {
   section.pages = [...section.pages.filter((p) => !isSoon(p)), ...section.pages.filter(isSoon)];
 }
@@ -146,14 +149,16 @@ export function findPage(path: string): PageMatch {
     if (section.path === path) {
       return { section, page: section, isHub: true };
     }
-    const index = section.pages.findIndex((p) => p.path === path);
-    if (index >= 0) {
+    const page = section.pages.find((p) => p.path === path);
+    if (page) {
+      const visible = navPages(section);
+      const index = visible.indexOf(page);
       return {
         section,
-        page: section.pages[index],
+        page,
         isHub: false,
-        prev: section.pages[index - 1],
-        next: section.pages[index + 1],
+        prev: index > 0 ? visible[index - 1] : undefined,
+        next: index >= 0 ? visible[index + 1] : undefined,
       };
     }
   }
